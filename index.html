@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stackly Wholesale | Powering Smarter B2B Wholesale Commerce</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- AOS Animation CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+<body>
+
+  <!-- HOMEPAGE PRELOADER -->
+  <div id="home-preloader">
+    <div class="preloader-blob preloader-blob-1"></div>
+    <div class="preloader-blob preloader-blob-2"></div>
+
+    <div class="preloader-content">
+      <!-- Animated Icon Ring -->
+      <div class="preloader-icon-ring">
+        <div class="preloader-spinner-outer"></div>
+        <div class="preloader-spinner-inner"></div>
+
+        <!-- Orbiting Icons -->
+        <div class="preloader-orbit-icon orbit-icon-1"><i class="fas fa-boxes-packing"></i></div>
+        <div class="preloader-orbit-icon orbit-icon-2"><i class="fas fa-truck-fast"></i></div>
+        <div class="preloader-orbit-icon orbit-icon-3"><i class="fas fa-handshake"></i></div>
+        <div class="preloader-orbit-icon orbit-icon-4"><i class="fas fa-globe"></i></div>
+
+        <!-- Central Stackly Logo -->
+        <div class="preloader-logo-wrapper">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </div>
+      </div>
+
+      <!-- Title & Progress -->
+      <div class="preloader-brand-title">STACKLY<span class="highlight">.</span> WHOLESALE</div>
+      <div class="preloader-status-text" id="preloader-status">Connecting Global Wholesale Network...</div>
+      
+      <div class="preloader-bar-container">
+        <div class="preloader-bar-progress" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+  <div class="top-info-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-left">
+        <span class="top-info-item"><i class="fas fa-phone-alt"></i> Call Us: +1 (800) 555-STACK</span>
+        <span class="top-info-item"><i class="fas fa-envelope"></i> Email: wholesale@stackly.com</span>
+      </div>
+      <div class="top-right d-flex gap-3">
+        <a href="customer-dashboard.html" class="top-info-item"><i class="fas fa-user-check"></i> Buyer Portal</a>
+        <a href="seller-dashboard.html" class="top-info-item"><i class="fas fa-store"></i> Seller Portal</a>
+        <a href="#" class="top-info-item" onclick="toggleCartDrawer()"><i class="fas fa-heart"></i> Wishlist (<span id="header-wishlist-count">0</span>)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <!-- Mobile Brand Logo -->
+        <div class="col-auto d-lg-none">
+          <a href="index.html" class="brand-logo mobile-header-logo">
+            <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Search Bar -->
+        <div class="col-lg-7 col-12 d-none d-lg-block">
+          <div class="header-search-container">
+            <select class="category-dropdown-select">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion</option>
+              <option value="grocery">Food & Beverage</option>
+              <option value="industrial">Industrial</option>
+            </select>
+            <input type="text" class="search-input-field" placeholder="Search 25,000+ wholesale products & verified suppliers...">
+            <button class="search-submit-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <!-- Header Actions (Account, Cart, Mobile Menu Button) -->
+        <div class="col-lg-4 col-auto">
+          <div class="header-actions">
+            <a href="login.html" class="action-icon-btn d-none d-sm-flex">
+              <div class="icon-wrapper"><i class="fas fa-user"></i></div>
+              <div class="action-text">
+                <span class="label">Account</span>
+                <span class="val">Login / Join</span>
+              </div>
+            </a>
+            <div class="action-icon-btn" onclick="toggleCartDrawer()" style="cursor: pointer;">
+              <div class="icon-wrapper">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge-count" id="header-cart-count">0</span>
+              </div>
+              <div class="action-text d-none d-sm-flex">
+                <span class="label">Bulk Cart</span>
+                <span class="val">$0.00</span>
+              </div>
+            </div>
+            <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle Mobile Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLACK MAIN NAVIGATION BAR -->
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-menu-item"><a href="index.html" class="nav-menu-link active">Home</a></li>
+          <li class="nav-menu-item"><a href="about.html" class="nav-menu-link">About</a></li>
+          <li class="nav-menu-item"><a href="shop.html" class="nav-menu-link">Shop</a></li>
+          <li class="nav-menu-item"><a href="services.html" class="nav-menu-link">Services</a></li>
+          <li class="nav-menu-item"><a href="blog.html" class="nav-menu-link">Blog</a></li>
+          <li class="nav-menu-item"><a href="contact.html" class="nav-menu-link">Contact</a></li>
+        </ul>
+        <div class="auth-nav-btns" id="nav-auth-container">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+      <a href="index.html" class="brand-logo mobile-drawer-logo">
+        <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+      </a>
+      <button class="btn text-white fs-4 p-0" onclick="toggleMobileNav()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="list-unstyled mb-4">
+      <li class="py-2 border-bottom border-secondary"><a href="index.html" class="text-white fw-bold">Home</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="about.html" class="text-white fw-bold">About</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="shop.html" class="text-white fw-bold">Shop Marketplace</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="services.html" class="text-white fw-bold">Services</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="blog.html" class="text-white fw-bold">Wholesale Blog</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="contact.html" class="text-white fw-bold">Contact Support</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-light">Login</a>
+      <a href="signup.html" class="btn btn-primary-orange">Become a Seller</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION WITH 5-SLIDE BACKGROUND CAROUSEL -->
+  <section class="hero-3d-perspective hero-section position-relative py-5 overflow-hidden" style="min-height: 85vh; display: flex; align-items: center;">
+    <div class="hero-bg-carousel position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style="z-index: 0;">
+      <div class="hero-slide active" style="background-image: url('images/hero-slide-1.webp');"></div>
+      <div class="hero-slide" style="background-image: url('images/hero-slide-2.webp');"></div>
+      <div class="hero-slide" style="background-image: url('images/hero-slide-3.webp');"></div>
+      <div class="hero-slide" style="background-image: url('images/hero-slide-4.webp');"></div>
+      <div class="hero-slide" style="background-image: url('images/hero-slide-5.webp');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <div class="container hero-content-wrapper text-white py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-7" data-aos="fade-right">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 pulse-orange-glow">
+            <i class="fas fa-globe me-1"></i> B2B Wholesale Marketplace
+          </span>
+          <h1 class="display-3 fw-extrabold hero-headline mb-4" style="line-height: 1.15; letter-spacing: -1px;">
+            Powering Smarter <span style="color: var(--primary-orange);">Wholesale Commerce</span>
+          </h1>
+          <p class="lead text-light mb-4 hero-subheading" style="font-size: 1.25rem; max-width: 600px;">
+            Discover trusted global suppliers, unlock tiered bulk pricing, and scale your distribution network with one powerful enterprise platform.
+          </p>
+          <div class="d-flex flex-wrap gap-3 hero-cta-group">
+            <a href="404.html" class="btn btn-primary-orange btn-lg px-4 py-3">
+              Explore Products <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+            <a href="404.html" class="btn btn-outline-white btn-lg px-4 py-3">
+              Become a Seller
+            </a>
+          </div>
+          <div class="mt-5 d-flex align-items-center gap-4">
+            <div>
+              <h4 class="fw-bold mb-0 text-warning"><span class="counter-val" data-target="25000">0</span>+</h4>
+              <span class="small text-light">Verified Products</span>
+            </div>
+            <div class="border-end border-secondary" style="height: 35px;"></div>
+            <div>
+              <h4 class="fw-bold mb-0 text-warning"><span class="counter-val" data-target="8500">0</span>+</h4>
+              <span class="small text-light">Active Suppliers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 position-relative d-none d-lg-block">
+          <!-- Floating 3D Product Cards -->
+          <div class="floating-3d-card floating-card-1 animated-float-slow text-dark">
+            <div class="d-flex align-items-center gap-3">
+              <img src="images/prod-router.webp" width="50" height="50" class="rounded object-fit-cover" alt="Router">
+              <div>
+                <span class="badge bg-success">In Stock</span>
+                <h6 class="mb-0 fw-bold small">5G Industrial Router</h6>
+                <div class="fw-bold text-primary small">$185.00 <span class="text-muted font-normal">(MOQ: 10)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-3d-card floating-card-2 animated-float-fast text-dark">
+            <div class="d-flex align-items-center gap-3">
+              <div class="stat-icon bg-warning-subtle text-warning p-2 rounded-circle">
+                <i class="fas fa-chart-line fs-4"></i>
+              </div>
+              <div>
+                <span class="text-muted small">Bulk Discount Unlocked</span>
+                <h6 class="mb-0 fw-bold text-success">Save 35% on 500+ Units</h6>
+                <div class="small text-secondary">Verified Manufacturer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR CATEGORIES SECTION -->
+  <section class="py-5 market-categories-section position-relative">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5" data-aos="fade-up">
+        <div>
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2 cat-section-badge">
+            <i class="fas fa-cubes me-1"></i> Marketplace Categories
+          </span>
+          <h2 class="display-6 fw-extrabold section-heading mb-1">Browse Popular Wholesale Categories</h2>
+          <p class="text-muted mb-0">Direct factory supply lines with bulk MOQ volume breaks and verified compliance.</p>
+        </div>
+        <a href="shop.html" class="cat-view-all-link">
+          <span>View All 30+ Categories</span>
+          <i class="fas fa-arrow-right small"></i>
+        </a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Category 1: Consumer Electronics -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <a href="shop.html" class="market-cat-card">
+            <div class="market-cat-img-box">
+              <img src="images/cat-electronics.webp" alt="Consumer Electronics" loading="lazy">
+              <span class="market-cat-pill">Top Growth</span>
+              <div class="market-cat-icon-hub">
+                <i class="fas fa-microchip"></i>
+              </div>
+            </div>
+            <div class="market-cat-body">
+              <div>
+                <h5 class="market-cat-title">Consumer Electronics</h5>
+                <div class="market-cat-count">
+                  <span class="count-dot"></span>
+                  <span>15,400+ Active SKUs</span>
+                </div>
+              </div>
+              <div class="market-cat-btn">
+                <span>Explore Category</span>
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Category 2: Apparel & Textiles -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <a href="shop.html" class="market-cat-card">
+            <div class="market-cat-img-box">
+              <img src="images/cat-fashion.webp" alt="Apparel & Textiles" loading="lazy">
+              <span class="market-cat-pill">Trending Bulk</span>
+              <div class="market-cat-icon-hub">
+                <i class="fas fa-shirt"></i>
+              </div>
+            </div>
+            <div class="market-cat-body">
+              <div>
+                <h5 class="market-cat-title">Apparel &amp; Textiles</h5>
+                <div class="market-cat-count">
+                  <span class="count-dot"></span>
+                  <span>28,900+ Active SKUs</span>
+                </div>
+              </div>
+              <div class="market-cat-btn">
+                <span>Explore Category</span>
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Category 3: FMCG & Groceries -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <a href="shop.html" class="market-cat-card">
+            <div class="market-cat-img-box">
+              <img src="images/cat-grocery.webp" alt="FMCG & Groceries" loading="lazy">
+              <span class="market-cat-pill">High Volume</span>
+              <div class="market-cat-icon-hub">
+                <i class="fas fa-basket-shopping"></i>
+              </div>
+            </div>
+            <div class="market-cat-body">
+              <div>
+                <h5 class="market-cat-title">FMCG &amp; Groceries</h5>
+                <div class="market-cat-count">
+                  <span class="count-dot"></span>
+                  <span>42,100+ Active SKUs</span>
+                </div>
+              </div>
+              <div class="market-cat-btn">
+                <span>Explore Category</span>
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Category 4: Industrial & Machinery -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <a href="shop.html" class="market-cat-card">
+            <div class="market-cat-img-box">
+              <img src="images/cat-industrial.webp" alt="Industrial & Machinery" loading="lazy">
+              <span class="market-cat-pill">Factory Direct</span>
+              <div class="market-cat-icon-hub">
+                <i class="fas fa-gears"></i>
+              </div>
+            </div>
+            <div class="market-cat-body">
+              <div>
+                <h5 class="market-cat-title">Industrial &amp; Tools</h5>
+                <div class="market-cat-count">
+                  <span class="count-dot"></span>
+                  <span>18,700+ Active SKUs</span>
+                </div>
+              </div>
+              <div class="market-cat-btn">
+                <span>Explore Category</span>
+                <i class="fas fa-arrow-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS GRID -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="text-uppercase fw-bold text-primary small">Bulk Deals</span>
+        <h2 class="fw-extrabold section-heading">Featured Wholesale Products</h2>
+        <p class="text-muted">Direct factory pricing with low minimum order quantities (MOQ)</p>
+      </div>
+
+      <div class="row g-4" id="home-featured-products">
+        <!-- Dynamic rendering via productsData -->
+      </div>
+    </div>
+  </section>
+
+  <!-- BULK PRICING CALCULATOR / VOLUME DISCOUNTS -->
+  <section class="py-5 volume-discounts-section text-white position-relative overflow-hidden">
+    <div class="volume-ambient-orb volume-ambient-orb-1"></div>
+    <div class="volume-ambient-orb volume-ambient-orb-2"></div>
+    
+    <div class="container py-4 position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="badge volume-badge mb-3">
+            <i class="fas fa-tags text-warning"></i> Automated Volume Discount Engine
+          </span>
+          <h2 class="display-5 fw-extrabold mb-3">Buy More. Save More.</h2>
+          <p class="text-light lead mb-4" style="font-size: 1.1rem; opacity: 0.9;">
+            Stackly automatically unlocks tiered factory price drops. The higher your order volume, the lower your per-unit cost and the wider your profit margins.
+          </p>
+          
+          <!-- 4 Interactive Volume Tier Cards -->
+          <div class="row g-3 text-center mb-4">
+            <div class="col-6 col-sm-3">
+              <div class="volume-tier-card">
+                <div class="volume-tier-icon"><i class="fas fa-box"></i></div>
+                <div class="volume-tier-qty">10–49 Units</div>
+                <div class="volume-tier-discount">10% OFF</div>
+                <div class="volume-tier-label">Starter MOQ</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="volume-tier-card">
+                <div class="volume-tier-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <div class="volume-tier-qty">50–99 Units</div>
+                <div class="volume-tier-discount">20% OFF</div>
+                <div class="volume-tier-label">Wholesale</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="volume-tier-card">
+                <div class="volume-tier-icon"><i class="fas fa-pallet"></i></div>
+                <div class="volume-tier-qty">100–499 Units</div>
+                <div class="volume-tier-discount">30% OFF</div>
+                <div class="volume-tier-label">Distributor</div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-3">
+              <div class="volume-tier-card featured-mega-tier">
+                <span class="mega-tier-badge">Best Value</span>
+                <div class="volume-tier-icon" style="background: rgba(255,255,255,0.2); color: #fff;"><i class="fas fa-truck-moving"></i></div>
+                <div class="volume-tier-qty text-white">500+ Units</div>
+                <div class="volume-tier-discount text-white">40% OFF</div>
+                <div class="volume-tier-label text-white-50">Enterprise</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="shop.html" class="volume-cta-btn">
+              <i class="fas fa-layer-group"></i>
+              <span>Explore Wholesale Catalog</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <span class="small text-secondary fw-semibold"><i class="fas fa-bolt text-warning me-1"></i> Real-time discounts at cart</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="volume-img-wrapper">
+            <img src="images/hero-about.webp" class="img-fluid" alt="Wholesale Fulfillment Center" loading="lazy">
+            <div class="volume-floating-pill">
+              <i class="fas fa-chart-line text-warning fs-5"></i>
+              <span>Automatic Price Breaks Applied Live at RFQ &amp; Checkout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW INTERACTIVE 3D WEBP IMAGE SHOWCASE SECTION -->
+  <section class="py-5 bg-white position-relative overflow-hidden">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">
+          <i class="fas fa-layer-group me-1"></i> Factory Sourcing & Distribution
+        </span>
+        <h2 class="display-5 fw-extrabold section-heading mb-2">Next-Gen Wholesale Fulfillment Network</h2>
+        <p class="text-muted lead" style="max-width: 700px; margin: 0 auto;">
+          Take a visual tour inside Stackly's high-tech automated fulfillment hubs, smart warehousing, and global logistics operations.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Showcase Image 1 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-1.webp" alt="Smart Cargo Warehouse" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-warehouse text-warning me-1"></i> Fulfillment Hub</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Automated High-Bay Storage</h5>
+              <p class="text-muted small mb-3">AI-driven robotic pickers process bulk orders 3x faster with 99.9% inventory accuracy.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-bolt me-1"></i> Same-Day Packing</span>
+                <span class="badge bg-light text-dark border">WebP ~48KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Image 2 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-delay="100">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-2.webp" alt="Cross-Docking Port" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-ship text-warning me-1"></i> Global Port Transit</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Global Sea Freight & Customs</h5>
+              <p class="text-muted small mb-3">Direct container shipping routes connecting Asia, Europe, and Americas distribution ports.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-shield-alt me-1"></i> Customs Verified</span>
+                <span class="badge bg-light text-dark border">WebP ~28KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Image 3 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-delay="200">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-3.webp" alt="Factory Direct Assembly" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-microchip text-warning me-1"></i> Electronics Line</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Direct Manufacturer Sourcing</h5>
+              <p class="text-muted small mb-3">Eliminate middleman fees by sourcing hardware & electronics straight from verified factories.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-check-circle me-1"></i> ISO 9001 Certified</span>
+                <span class="badge bg-light text-dark border">WebP ~22KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Image 4 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-delay="300">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-4.webp" alt="Grocery Wholesale" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-apple-alt text-warning me-1"></i> Cold Chain Supply</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Temperature-Controlled Storage</h5>
+              <p class="text-muted small mb-3">Climate-monitored facilities ensuring fresh food & beverage bulk items retain peak quality.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-snowflake me-1"></i> Cold Chain Verified</span>
+                <span class="badge bg-light text-dark border">WebP ~47KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Image 5 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-delay="400">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-5.webp" alt="Heavy Machinery & Tools" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-tools text-warning me-1"></i> Industrial Grade</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Heavy Industrial Supplies</h5>
+              <p class="text-muted small mb-3">Bulk equipment, packaging machinery, and industrial raw materials ready for export freight.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-cogs me-1"></i> Heavy Duty</span>
+                <span class="badge bg-light text-dark border">WebP ~35KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Showcase Image 6 -->
+        <div class="col-lg-4 col-md-6" data-aos="zoom-in-up" data-aos-delay="500">
+          <div class="showcase-card-3d h-100">
+            <div class="showcase-img-holder">
+              <img src="images/showcase-6.webp" alt="Smart Fleet Logistics" loading="lazy">
+              <span class="showcase-badge"><i class="fas fa-headphones text-warning me-1"></i> Consumer Tech</span>
+            </div>
+            <div class="p-4">
+              <h5 class="fw-bold mb-2">Private-Label Retail Goods</h5>
+              <p class="text-muted small mb-3">Custom branded consumer goods, accessories, and tech ready for white-label distribution.</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="small fw-bold text-primary"><i class="fas fa-certificate me-1"></i> Brand Ready</span>
+                <span class="badge bg-light text-dark border">WebP ~15KB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3D LOGISTICS HUB SECTION WITH HOTSPOTS -->
+  <section class="py-5 bg-dark text-white position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center mb-5">
+        <div class="col-lg-8" data-aos="fade-right">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">
+            <i class="fas fa-crosshairs me-1"></i> Interactive Operations Map
+          </span>
+          <h2 class="display-5 fw-extrabold mb-2">Explore Our Smart Fulfillment Hub</h2>
+          <p class="text-light lead mb-0">Hover over the glowing nodes to inspect real-time automated warehouse features.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0" data-aos="fade-left">
+          <span class="badge bg-outline-light border px-3 py-2 text-warning"><i class="fas fa-image me-1"></i> WebP ~95KB HD Optimized</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HUB CANVAS -->
+      <div class="interactive-hub-container position-relative" data-aos="zoom-in">
+        <img src="images/interactive-network.webp" alt="Stackly Smart Automated Wholesale Fulfillment Center" class="hub-bg-img" loading="lazy">
+        
+        <!-- Hotspot Node 1: Live Zone Telemetry -->
+        <div class="hotspot-node" style="top: 36%; left: 14%;">
+          <div class="hotspot-btn"><i class="fas fa-satellite-dish"></i></div>
+          <div class="hotspot-tooltip">
+            <h6 class="fw-bold text-warning mb-1"><i class="fas fa-network-wired me-1"></i> Live Zone Telemetry</h6>
+            <p class="mb-0">HUD displays live throughput, robotic speeds, and automated SKU bin statuses across all hub zones.</p>
+          </div>
+        </div>
+
+        <!-- Hotspot Node 2: AI Robotic Sorting -->
+        <div class="hotspot-node" style="top: 58%; left: 24%;">
+          <div class="hotspot-btn"><i class="fas fa-robot"></i></div>
+          <div class="hotspot-tooltip">
+            <h6 class="fw-bold text-warning mb-1"><i class="fas fa-microchip me-1"></i> AI Robotic Sorting</h6>
+            <p class="mb-0">High-speed robotic arm arrays scan barcodes and sort 3,400+ bulk packages per hour with zero error.</p>
+          </div>
+        </div>
+
+        <!-- Hotspot Node 3: Autonomous AGV Fleet -->
+        <div class="hotspot-node" style="top: 72%; left: 51%;">
+          <div class="hotspot-btn"><i class="fas fa-truck-moving"></i></div>
+          <div class="hotspot-tooltip">
+            <h6 class="fw-bold text-warning mb-1"><i class="fas fa-route me-1"></i> Autonomous AGV Fleet</h6>
+            <p class="mb-0">Driverless transport rovers navigate optical pathways, ferrying cargo pallets safely between docks.</p>
+          </div>
+        </div>
+
+        <!-- Hotspot Node 4: High-Bay Smart Stacking -->
+        <div class="hotspot-node" style="top: 45%; left: 85%;">
+          <div class="hotspot-btn"><i class="fas fa-boxes-packing"></i></div>
+          <div class="hotspot-tooltip">
+            <h6 class="fw-bold text-warning mb-1"><i class="fas fa-wifi me-1"></i> High-Bay Smart Stacking</h6>
+            <p class="mb-0">Multi-tier vertical racking with sensor telemetry and real-time cloud inventory tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY GLOBAL BUYERS CHOOSE STACKLY -->
+  <section class="py-5 why-choose-section position-relative">
+    <div class="why-choose-pattern"></div>
+    <div class="container py-4 position-relative" style="z-index: 2;">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 why-badge">
+          <i class="fas fa-crown me-1"></i> The Stackly Advantage
+        </span>
+        <h2 class="display-5 fw-extrabold mb-3">Why Global Buyers Choose Stackly</h2>
+        <p class="text-muted lead mx-auto" style="max-width: 720px; font-size: 1.1rem;">
+          Engineered for high-volume enterprise procurement with bank-grade financial protection, certified factory auditing, and frictionless cross-border trade terms.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Benefit 1: 100% Verified Factory Suppliers -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-orange">
+                  <i class="fas fa-certificate"></i>
+                </div>
+                <span class="why-micro-badge">ISO &amp; QC Audited</span>
+              </div>
+              <h4 class="why-card-title">100% Verified Suppliers</h4>
+              <p class="why-card-desc">Every manufacturer and seller undergoes rigorous background verification, ISO license validation, and onsite quality checks.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Verified Network: <span class="stat-highlight">8,500+ Factories</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit 2: Tiered Bulk Wholesale Pricing -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-teal">
+                  <i class="fas fa-tags"></i>
+                </div>
+                <span class="why-micro-badge">Up To 65% Savings</span>
+              </div>
+              <h4 class="why-card-title">Tiered Factory Bulk Pricing</h4>
+              <p class="why-card-desc">Transparent volume break tiers with real-time RFQ custom quotes directly from source manufacturers, eliminating middleman markups.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Avg. Savings: <span class="stat-highlight">42% Per MOQ</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit 3: Escrow Payment Protection -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-blue">
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+                <span class="why-micro-badge">$0 Loss Guarantee</span>
+              </div>
+              <h4 class="why-card-title">Escrow Payment Protection</h4>
+              <p class="why-card-desc">Funds are held in secure FDIC-backed escrow and released only after delivery confirmation, physical QC sign-off, and port inspection.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Security Level: <span class="stat-highlight">100% Guaranteed</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit 4: Real-Time Global Freight Tracking -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-purple">
+                  <i class="fas fa-plane-departure"></i>
+                </div>
+                <span class="why-micro-badge">IoT Telemetry</span>
+              </div>
+              <h4 class="why-card-title">Global Multimodal Logistics</h4>
+              <p class="why-card-desc">Integrated air, ocean, and customs freight forwarding with milestone satellite tracking, customs clearance, and insured dock delivery.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Coverage: <span class="stat-highlight">120+ Shipping Ports</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit 5: Net 30/60 Trade Credit Terms -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-gold">
+                  <i class="fas fa-coins"></i>
+                </div>
+                <span class="why-micro-badge">Up To $1.5M Terms</span>
+              </div>
+              <h4 class="why-card-title">Flexible B2B Trade Credit</h4>
+              <p class="why-card-desc">Empower your procurement cash flow with Net 30 and Net 60 days financing terms, fast digital underwriting, and 0% APR promotional cycles.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Financing: <span class="stat-highlight">Net 30/60 Terms</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefit 6: Dedicated Sourcing Specialists -->
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="why-benefit-card">
+            <div>
+              <div class="why-card-header">
+                <div class="why-icon-wrap why-icon-rose">
+                  <i class="fas fa-headset"></i>
+                </div>
+                <span class="why-micro-badge">24/7 Dedicated SLA</span>
+              </div>
+              <h4 class="why-card-title">Personal Sourcing Concierge</h4>
+              <p class="why-card-desc">Direct 1-on-1 account management for custom OEM specs, factory sample verification, bulk logistics coordination, and dispute resolution.</p>
+            </div>
+            <div class="why-stat-pill">
+              <span>Response Time: <span class="stat-highlight">&lt; 15 Min Priority</span></span>
+              <i class="fas fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION 1: INTERACTIVE B2B PROFIT & MARGIN SIMULATOR -->
+  <section class="py-5 text-white sourcing-section-bg position-relative overflow-hidden">
+    <div class="sourcing-ambient-orb sourcing-ambient-orb-1"></div>
+    <div class="sourcing-ambient-orb sourcing-ambient-orb-2"></div>
+    
+    <div class="container py-4 position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 sourcing-badge">
+            <i class="fas fa-calculator me-1"></i> Interactive Sourcing Tool
+          </span>
+          <h2 class="display-5 fw-extrabold mb-3">Calculate Your B2B Wholesale Profit Margins</h2>
+          <p class="lead text-light mb-4" style="font-size: 1.1rem; opacity: 0.9;">
+            Test our real-time margin simulator. Adjust your target order volume and factory price break tiers to calculate gross profit savings on Stackly.
+          </p>
+          
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="sourcing-feature-card d-flex align-items-center gap-3">
+              <div class="stat-icon bg-warning text-dark p-2 rounded-circle flex-shrink-0"><i class="fas fa-check"></i></div>
+              <div>
+                <h6 class="fw-bold mb-0 text-white">Automated Factory Tier Pricing</h6>
+                <span class="text-secondary small">Instant price-per-unit drops on 500+ unit orders</span>
+              </div>
+            </div>
+            
+            <div class="sourcing-feature-card d-flex align-items-center gap-3">
+              <div class="stat-icon bg-warning text-dark p-2 rounded-circle flex-shrink-0"><i class="fas fa-percent"></i></div>
+              <div>
+                <h6 class="fw-bold mb-0 text-white">Custom Tariff & Freight Estimate</h6>
+                <span class="text-secondary small">Direct tax & shipping breakdown included</span>
+              </div>
+            </div>
+
+            <div class="sourcing-feature-card d-flex align-items-center gap-3">
+              <div class="stat-icon bg-warning text-dark p-2 rounded-circle flex-shrink-0"><i class="fas fa-bolt"></i></div>
+              <div>
+                <h6 class="fw-bold mb-0 text-white">Real-Time RFQ Estimation Engine</h6>
+                <span class="text-secondary small">Dynamic live margin visualizer & volume presets</span>
+              </div>
+            </div>
+          </div>
+          
+          <a href="shop.html" class="btn sourcing-cta-btn px-4 py-3 fw-bold">
+            <span>Calculate Real RFQ Quotes</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="calc-simulator-card">
+            <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+              <div class="d-flex align-items-center gap-2">
+                <h5 class="fw-bold text-warning mb-0"><i class="fas fa-sliders-h me-2"></i> Margin Simulator</h5>
+                <span class="badge bg-dark border border-secondary text-light px-2 py-1 small"><span class="live-pulse-dot"></span> Live Engine</span>
+              </div>
+              <span class="badge bg-outline-light text-warning border border-warning px-3 py-1">Smart B2B Calculator</span>
+            </div>
+            
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <label class="form-label text-light fw-bold small">Wholesale Unit Sourcing Price ($):</label>
+                <div class="input-group sourcing-input-group">
+                  <span class="input-group-text text-warning border-secondary">$</span>
+                  <input type="number" id="sim-unit-price" class="form-control text-white border-secondary" value="25" min="1" oninput="calculateSimulatorMargin()">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-light fw-bold small">Retail Sale Price ($):</label>
+                <div class="input-group sourcing-input-group">
+                  <span class="input-group-text text-warning border-secondary">$</span>
+                  <input type="number" id="sim-retail-price" class="form-control text-white border-secondary" value="65" min="1" oninput="calculateSimulatorMargin()">
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center text-light fw-bold small mb-2">
+                  <span>Order Quantity (Units):</span>
+                  <span class="text-warning fw-bold fs-5" id="sim-qty-val">500 Units</span>
+                </div>
+                <input type="range" class="form-range calc-range-slider mb-3" id="sim-qty-range" min="50" max="5000" step="50" value="500" oninput="calculateSimulatorMargin()">
+                
+                <!-- Quick Volume Presets -->
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <span class="small text-secondary fw-bold me-1">Quick Tiers:</span>
+                  <button type="button" class="tier-preset-btn active" data-tier="500" onclick="setSimTier(500, this)">500 MOQ</button>
+                  <button type="button" class="tier-preset-btn" data-tier="1500" onclick="setSimTier(1500, this)">1,500 Bulk</button>
+                  <button type="button" class="tier-preset-btn" data-tier="3000" onclick="setSimTier(3000, this)">3,000 Tier</button>
+                  <button type="button" class="tier-preset-btn" data-tier="5000" onclick="setSimTier(5000, this)">5,000 Super</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4 col-sm-6">
+                <div class="calc-output-box">
+                  <span class="small text-secondary text-uppercase fw-bold">Total Procurement</span>
+                  <h4 class="fw-bold text-white mb-0 mt-1" id="sim-total-cost">$12,500</h4>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-6">
+                <div class="calc-output-box">
+                  <span class="small text-secondary text-uppercase fw-bold">Estimated Revenue</span>
+                  <h4 class="fw-bold text-white mb-0 mt-1" id="sim-total-rev">$32,500</h4>
+                </div>
+              </div>
+              <div class="col-md-4 col-12">
+                <div class="calc-output-box style-highlight">
+                  <span class="small text-warning text-uppercase fw-bold">Projected Net Margin</span>
+                  <h4 class="fw-bold text-warning mb-0 mt-1" id="sim-total-profit">$20,000 (61.5%)</h4>
+                  <div class="margin-meter-track" title="Margin Meter">
+                    <div class="margin-meter-fill" id="sim-margin-meter" style="width: 61.5%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION 2: 3D ISOMETRIC B2B TRADE ECOSYSTEM GRID (4 CARDS) -->
+  <section class="py-5 ecosystem-section position-relative">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5" style="max-width: 750px;" data-aos="fade-up">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3">
+          <i class="fas fa-network-wired me-1"></i> End-To-End Infrastructure
+        </span>
+        <h2 class="display-5 fw-extrabold mb-3">The Complete B2B Trade Ecosystem</h2>
+        <p class="text-secondary lead fs-5">From verified origin factories to cross-border logistics and trade credit financing, Stackly powers every link in your supply chain.</p>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <!-- Card 1 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up">
+          <div class="ecosystem-card h-100">
+            <div class="overflow-hidden">
+              <img src="images/eco-card-1.webp" alt="Factory Onsite Verification" class="ecosystem-card-img" loading="lazy">
+            </div>
+            <div class="ecosystem-card-body">
+              <div class="ecosystem-icon-wrapper">
+                <i class="fas fa-award"></i>
+              </div>
+              <h5 class="fw-bold mb-2 text-white">Factory Onsite Verification</h5>
+              <p class="text-secondary small mb-0">3rd-party certified auditors perform physical factory inspections, ISO compliance checks, and live video audits before seller onboarding.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="ecosystem-card h-100">
+            <div class="overflow-hidden">
+              <img src="images/eco-card-2.webp" alt="Trade Credit & Net-60 Terms" class="ecosystem-card-img" loading="lazy">
+            </div>
+            <div class="ecosystem-card-body">
+              <div class="ecosystem-icon-wrapper">
+                <i class="fas fa-hand-holding-usd"></i>
+              </div>
+              <h5 class="fw-bold mb-2 text-white">Trade Credit & Net-60</h5>
+              <p class="text-secondary small mb-0">Qualified enterprise buyers get instant trade credit lines up to $250,000 with flexible Net-30 and Net-60 payment terms.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="ecosystem-card h-100">
+            <div class="overflow-hidden">
+              <img src="images/eco-card-3.webp" alt="Ocean & Air Freight Booking" class="ecosystem-card-img" loading="lazy">
+            </div>
+            <div class="ecosystem-card-body">
+              <div class="ecosystem-icon-wrapper">
+                <i class="fas fa-ship"></i>
+              </div>
+              <h5 class="fw-bold mb-2 text-white">Freight & Cargo Logistics</h5>
+              <p class="text-secondary small mb-0">Integrated freight calculator books container slots, clears customs documentation, and tracks air/sea shipments in real time.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="ecosystem-card h-100">
+            <div class="overflow-hidden">
+              <img src="images/eco-card-4.webp" alt="Escrow Payment Protection" class="ecosystem-card-img" loading="lazy">
+            </div>
+            <div class="ecosystem-card-body">
+              <div class="ecosystem-icon-wrapper">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h5 class="fw-bold mb-2 text-white">Escrow Payment Vault</h5>
+              <p class="text-secondary small mb-0">Encrypted multi-currency payment vault holds buyer funds securely until goods are inspected and delivered to destination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGE FEATURE CALLOUT BLOCK (ENTERPRISE GUARANTEED) -->
+      <div class="enterprise-guaranteed-card position-relative overflow-hidden" data-aos="zoom-in">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-4">
+            <div class="enterprise-img-wrapper">
+              <img src="images/enterprise-guaranteed.webp" alt="Enterprise Guaranteed B2B Trade" loading="lazy">
+              <div class="enterprise-floating-badge">
+                <i class="fas fa-shield-halved text-warning"></i>
+                <span>100% Protected Escrow Vault</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="ps-lg-3">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge enterprise-badge">
+                  <i class="fas fa-shield-halved text-warning"></i> Enterprise Guaranteed
+                </span>
+                <span class="badge bg-dark border border-secondary text-secondary small">
+                  <i class="fas fa-check-circle text-success me-1"></i> Bank-Grade Custody
+                </span>
+              </div>
+              
+              <h3 class="fw-bold text-white mb-2 enterprise-title">Ready to Streamline Your Wholesale Procurement?</h3>
+              <p class="text-secondary small mb-0">Join over 8,500 verified manufacturers and Fortune 500 enterprise buyers trading securely on Stackly with guaranteed zero-loss custody.</p>
+              
+              <!-- 3 Interactive Trust Metric Pills -->
+              <div class="enterprise-trust-grid">
+                <div class="enterprise-trust-pill">
+                  <i class="fas fa-lock"></i>
+                  <div class="trust-title">$0 Fraud Liability</div>
+                  <div class="trust-sub">Protected escrow payment release</div>
+                </div>
+                <div class="enterprise-trust-pill">
+                  <i class="fas fa-clipboard-check"></i>
+                  <div class="trust-title">Onsite QC Audits</div>
+                  <div class="trust-sub">Pre-shipment batch inspection</div>
+                </div>
+                <div class="enterprise-trust-pill">
+                  <i class="fas fa-handshake"></i>
+                  <div class="trust-title">Net 30/60 Terms</div>
+                  <div class="trust-sub">Up to $1.5M B2B trade lines</div>
+                </div>
+              </div>
+
+              <!-- Enterprise CTA Buttons -->
+              <div class="d-flex flex-wrap gap-3 align-items-center mt-3">
+                <a href="shop.html" class="enterprise-btn-primary">
+                  <span>Browse Marketplace</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="contact.html" class="enterprise-btn-outline">
+                  <i class="fas fa-headset me-1"></i> Speak to Enterprise Sales
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="py-5 position-relative text-white" style="background: linear-gradient(135deg, #111111 0%, #E8752A 100%);">
+    <div class="container text-center py-4" data-aos="zoom-in">
+      <h2 class="display-5 fw-extrabold mb-3">Ready to Scale Your Wholesale Business?</h2>
+      <p class="lead mb-4">Join thousands of verified global buyers and suppliers trading on Stackly daily.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="404.html" class="btn btn-dark btn-lg px-4">Start Shopping</a>
+        <a href="404.html" class="btn btn-outline-white btn-lg px-4">Become a Seller</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand-title">
+            <a href="index.html" class="brand-logo footer-brand-logo">
+              <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+            </a>
+          </div>
+          <p class="small text-muted mb-3">Stackly Wholesale is a leading enterprise B2B marketplace platform enabling seamless bulk procurement between global manufacturers and business buyers.</p>
+          <div class="social-links">
+            <a href="404.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Marketplace</h6>
+          <ul class="footer-links">
+            <li><a href="404.html">Browse Shop</a></li>
+            <li><a href="404.html">Electronics</a></li>
+            <li><a href="404.html">Fashion & Apparel</a></li>
+            <li><a href="404.html">Industrial Products</a></li>
+            <li><a href="404.html">Quality product</a></li>
+            <li><a href="404.html">Sellar Details</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="blog.html">Wholesale Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-column-title">Newsletter</h6>
+          <p class="small text-muted">Get weekly wholesale deals & market trends straight to your inbox.</p>
+          <div class="newsletter-box">
+            <input type="email" class="newsletter-input" placeholder="Enter business email...">
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="small">&copy; 2026 Stackly Wholesale Inc. All rights reserved.</div>
+        <div class="small d-flex gap-3">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+          <a href="404.html">Supplier Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART DRAWER MODAL -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-bag text-warning me-2"></i> Wholesale Cart</h5>
+      <button class="btn text-white fs-5" onclick="toggleCartDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-items">
+      <!-- Dynamic cart items -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>Estimated Total:</span>
+        <span class="text-primary" id="cart-drawer-total">$0.00</span>
+      </div>
+      <a href="404.html" class="btn btn-primary-orange w-100 py-3 fw-bold">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+
+  <script>
+    // Populate Featured Products on Home
+    document.addEventListener('DOMContentLoaded', () => {
+      const featuredContainer = document.getElementById('home-featured-products');
+      if (featuredContainer && typeof productsData !== 'undefined') {
+        let html = '';
+        productsData.forEach(prod => {
+          html += `
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+              <div class="product-card">
+                <div class="product-card-img-wrapper">
+                  <img src="${prod.image}" alt="${prod.name}">
+                  <div class="product-card-badges">
+                    ${prod.verified ? '<span class="badge-verified"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                    <span class="badge-moq">MOQ: ${prod.moq} Units</span>
+                  </div>
+                  <div class="product-card-actions">
+                    <button class="quick-action-btn" onclick="openQuickViewModal('${prod.id}')"><i class="fas fa-eye"></i></button>
+                    <button class="quick-action-btn" onclick="toggleWishlist('${prod.id}')"><i class="fas fa-heart"></i></button>
+                  </div>
+                </div>
+                <div class="product-card-body">
+                  <div class="product-supplier-sm"><i class="fas fa-building text-muted"></i> ${prod.supplier}</div>
+                  <h6 class="product-title">${prod.name}</h6>
+                  <div class="product-rating">
+                    <i class="fas fa-star"></i> ${prod.rating} <span>(${prod.reviewsCount})</span>
+                  </div>
+                  <div class="product-price-row">
+                    <span class="price-wholesale">$${prod.price.toFixed(2)}</span>
+                    <span class="price-unit">/ unit</span>
+                  </div>
+                  <button class="btn-add-cart" onclick="addToCart('${prod.id}')">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        featuredContainer.innerHTML = html;
+      }
+    });
+
+    // Homepage Preloader Progress Logic
+    (function() {
+      const preloader = document.getElementById('home-preloader');
+      const progressBar = document.getElementById('preloader-bar');
+      const statusText = document.getElementById('preloader-status');
+      
+      if (!preloader || !progressBar) return;
+
+      const statuses = [
+        "Connecting Global Wholesale Network...",
+        "Verifying B2B Supplier Nodes...",
+        "Loading Product Catalog...",
+        "Welcome to Stackly Wholesale!"
+      ];
+
+      let progress = 0;
+      let statusIndex = 0;
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 12;
+        
+        if (progress >= 30 && statusIndex === 0) {
+          statusIndex = 1;
+          if (statusText) statusText.textContent = statuses[1];
+        } else if (progress >= 65 && statusIndex === 1) {
+          statusIndex = 2;
+          if (statusText) statusText.textContent = statuses[2];
+        } else if (progress >= 90 && statusIndex === 2) {
+          statusIndex = 3;
+          if (statusText) statusText.textContent = statuses[3];
+        }
+
+        if (progress >= 100) {
+          progress = 100;
+          progressBar.style.width = '100%';
+          clearInterval(interval);
+          
+          setTimeout(() => {
+            preloader.classList.add('fade-out');
+            setTimeout(() => {
+              preloader.remove();
+            }, 800);
+          }, 350);
+        } else {
+          progressBar.style.width = progress + '%';
+        }
+      }, 140);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Management Portal | Stackly Wholesale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .dashboard-panel { display: none; opacity: 0; transform: translateY(20px); }
+    .dashboard-panel.panel-active { display: block; animation: panelFadeIn 0.35s cubic-bezier(.4,0,.2,1) forwards; }
+    @keyframes panelFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .sidebar-link { position: relative; overflow: hidden; }
+    .sidebar-link::after { content:''; position:absolute; left:0; top:0; width:3px; height:100%; background:var(--primary-orange); transform:scaleY(0); transition:transform 0.25s ease; border-radius:0 3px 3px 0; }
+    .sidebar-link.active::after, .sidebar-link:hover::after { transform:scaleY(1); }
+    
+    .role-badge-seller { background: rgba(232,117,42,0.15); color: #E8752A; border: 1px solid rgba(232,117,42,0.3); font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 50px; display: inline-flex; align-items: center; gap: 6px; }
+    
+    .product-row-card { background:#fff; border:1px solid #f0f0f0; border-radius:12px; padding:1rem 1.25rem; display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; transition:box-shadow 0.2s,transform 0.2s; }
+    .product-row-card:hover { box-shadow:0 6px 24px rgba(232,117,42,.12); transform:translateY(-2px); }
+    .product-thumb { width:52px; height:52px; background:linear-gradient(135deg,#fff3ea,#fde3cb); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    
+    .metric-tile { background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:1.5rem; text-align:center; transition:box-shadow 0.2s,transform 0.2s; }
+    .metric-tile:hover { box-shadow:0 8px 28px rgba(232,117,42,.13); transform:translateY(-3px); }
+    .metric-tile .metric-num { font-size:2rem; font-weight:800; color:#E8752A; }
+    .metric-tile .metric-lbl { color:#888; font-size:0.8rem; margin-top:2px; }
+    
+    .settings-section { background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:1.75rem; margin-bottom:1.25rem; }
+    .settings-section h6 { font-weight:700; color:#111; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:2px solid #fff3ea; }
+    
+    .bar-animated { animation: growBar 1.2s ease forwards; }
+    @keyframes growBar { from { width: 0 !important; } }
+
+    .seller-action-btn { background:#fff; border:1px solid #e0e0e0; border-radius:10px; padding:12px 16px; font-weight:600; font-size:0.85rem; color:#333; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+    .seller-action-btn:hover { border-color:#E8752A; color:#E8752A; background:#fffcf9; box-shadow:0 4px 12px rgba(232,117,42,0.1); }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="dashboard-sidebar-overlay" id="dashboard-sidebar-overlay" onclick="toggleDashboardSidebar()"></div>
+    <!-- SELLER SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header d-flex justify-content-between align-items-center">
+        <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+
+        <button class="btn text-white d-lg-none p-1" onclick="toggleDashboardSidebar()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="px-3 py-2 mb-2">
+        <div class="role-badge-seller">
+          <i class="fas fa-store"></i> Seller Enterprise
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="#" class="sidebar-link active" data-panel="panel-overview"><i class="fas fa-chart-line"></i> Store Overview</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-products"><i class="fas fa-boxes"></i> Inventory &amp; SKUs</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-orders"><i class="fas fa-dolly"></i> Order Fulfillment</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-rfq"><i class="fas fa-file-signature"></i> RFQ Bids &amp; Quotes</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-analytics"><i class="fas fa-chart-pie"></i> Sales &amp; Revenue</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-payouts"><i class="fas fa-university"></i> Payouts &amp; Finance</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-settings"><i class="fas fa-store-alt"></i> Storefront &amp; Settings</a></li>
+      </ul>
+      <div class="p-3 mt-auto d-flex flex-column gap-2">
+        <a href="404.html" class="btn btn-outline-warning w-100 btn-sm"><i class="fas fa-user-check me-2"></i> Switch to Buyer Portal</a>
+        <button class="btn btn-outline-light w-100 btn-sm" onclick="authState.logout()"><i class="fas fa-sign-out-alt me-2"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="dashboard-main-content">
+      <header class="dashboard-topbar">
+        <div class="topbar-title-group d-flex align-items-center gap-2 me-2">
+          <button class="dashboard-mobile-toggle" onclick="toggleDashboardSidebar()"><i class="fas fa-bars"></i></button>
+          <div style="min-width: 0;">
+            <h5 class="fw-bold mb-0 text-truncate" id="panel-title">Seller Enterprise Portal</h5>
+            <span class="text-muted small d-none d-md-inline">Manufacturer &amp; Wholesale Distribution Management Hub</span>
+          </div>
+        </div>
+        <div class="topbar-actions-group d-flex align-items-center gap-2">
+          <a href="404.html" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-block" style="border-radius:8px;font-weight:600;"><i class="fas fa-user-check me-1"></i> Buyer Portal</a>
+          <button class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;" onclick="window.location.href='404.html'"><i class="fas fa-plus me-1"></i> Add Product</button>
+          <div class="d-flex align-items-center gap-2 border-start ps-2">
+            <div class="nav-avatar" style="background:#E8752A;" id="seller-avatar-letter">T</div>
+            <div class="d-none d-xl-block">
+              <div class="fw-bold small" id="seller-display-name">TechNova Wholesale</div>
+              <div class="text-muted small" style="font-size:0.75rem;" id="seller-display-email">sales@technova.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+
+        <!-- PANEL 1: STORE OVERVIEW -->
+        <div class="dashboard-panel panel-active" id="panel-overview">
+          <!-- Key Metrics -->
+          <div class="row g-4 mb-4">
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Gross Revenue (MTD)</div>
+                  <div class="stat-val">$142,850</div>
+                  <span class="badge bg-success-subtle text-success small mt-1"><i class="fas fa-arrow-up me-1"></i> +18.4% vs last month</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(232,117,42,0.12);color:#E8752A;"><i class="fas fa-dollar-sign"></i></div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Wholesale Orders</div>
+                  <div class="stat-val">348</div>
+                  <span class="badge bg-success-subtle text-success small mt-1"><i class="fas fa-chart-line me-1"></i> +12% Growth</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(13,110,253,0.12);color:#0d6efd;"><i class="fas fa-shopping-cart"></i></div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Active Listed SKUs</div>
+                  <div class="stat-val">84</div>
+                  <span class="badge bg-warning-subtle text-warning small mt-1"><i class="fas fa-exclamation-circle me-1"></i> 4 Low Stock</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(255,193,7,0.12);color:#ffc107;"><i class="fas fa-boxes"></i></div>
+              </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Open RFQ Quotes</div>
+                  <div class="stat-val">9</div>
+                  <span class="badge bg-primary-subtle text-primary small mt-1"><i class="fas fa-clock me-1"></i> $42.5K Value</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(111,66,193,0.12);color:#6f42c1;"><i class="fas fa-file-signature"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Bar -->
+          <div class="p-3 bg-white rounded-3 border shadow-sm mb-4 d-flex gap-2 flex-wrap align-items-center">
+            <span class="fw-bold small me-2 text-muted"><i class="fas fa-bolt text-warning me-1"></i> Quick Seller Actions:</span>
+            <button class="seller-action-btn" onclick="window.location.href='404.html'"><i class="fas fa-plus-circle text-success"></i> Create Listing</button>
+            <button class="seller-action-btn" onclick="window.location.href='404.html'"><i class="fas fa-shipping-fast text-primary"></i> Process Shipments (5)</button>
+            <button class="seller-action-btn" onclick="window.location.href='404.html'"><i class="fas fa-reply text-warning"></i> Reply RFQs (3)</button>
+            <button class="seller-action-btn" onclick="window.location.href='404.html'"><i class="fas fa-download text-dark"></i> Download Tax Report</button>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+              <div class="p-4 bg-white rounded-3 border shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h5 class="fw-bold mb-0">Monthly Revenue &amp; Sales Volume (2026)</h5>
+                  <select class="form-select form-select-sm" style="width:130px;"><option>2026 Q3</option><option>2026 Q2</option></select>
+                </div>
+                <canvas id="sellerRevenueChart" height="220"></canvas>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="p-4 bg-white rounded-3 border shadow-sm h-100">
+                <h5 class="fw-bold mb-4">Sales Channel Distribution</h5>
+                <canvas id="sellerCategoryChart" height="220"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Incoming Orders -->
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="fas fa-clock text-warning me-2"></i>Recent Incoming Orders (Awaiting Fulfillment)</h5>
+              <button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'">View All Fulfillment Orders</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Buyer / Company</th>
+                    <th>Product &amp; Qty</th>
+                    <th>Total Value</th>
+                    <th>Order Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9024</span></td>
+                    <td><i class="fas fa-building text-muted me-1"></i> Apex Global Distribution Corp</td>
+                    <td>Industrial Wireless Router X900 (50 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$9,250.00</td>
+                    <td>Aug 18, 2026</td>
+                    <td><span class="badge bg-warning text-dark"><i class="fas fa-box me-1"></i> Awaiting Dispatch</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Ship Order</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9023</span></td>
+                    <td><i class="fas fa-building text-muted me-1"></i> Luxe Retail Group Inc</td>
+                    <td>Botanical Facial Serum (500 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$6,250.00</td>
+                    <td>Aug 17, 2026</td>
+                    <td><span class="badge bg-info text-dark"><i class="fas fa-truck-loading me-1"></i> Packaging</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'">Print Label</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9021</span></td>
+                    <td><i class="fas fa-building text-muted me-1"></i> Metropolis Office Supplies</td>
+                    <td>Ergonomic Executive Chair (120 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$8,940.00</td>
+                    <td>Aug 15, 2026</td>
+                    <td><span class="badge bg-success"><i class="fas fa-check-circle me-1"></i> Dispatched</span></td>
+                    <td><button class="btn btn-sm btn-light" onclick="window.location.href='404.html'">Track Cargo</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: INVENTORY & SKUS -->
+        <div class="dashboard-panel" id="panel-products">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Inventory &amp; Listed SKUs</h5>
+              <span class="text-muted small">Manage stock levels, wholesale tiered pricing, and active listings</span>
+            </div>
+            <button class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;" onclick="window.location.href='404.html'"><i class="fas fa-plus me-1"></i> Add New Product</button>
+          </div>
+
+          <!-- Stock Alert Banner -->
+          <div class="p-3 bg-warning-subtle text-dark border border-warning rounded-3 mb-4 d-flex align-items-center justify-content-between">
+            <div><i class="fas fa-exclamation-triangle text-warning fs-5 me-2"></i> <strong>Stock Threshold Alert:</strong> 2 products are below your safety buffer (35 units remaining). Restock immediately to prevent order pauses.</div>
+            <button class="btn btn-sm btn-dark" onclick="window.location.href='404.html'">Restock Alert</button>
+          </div>
+
+          <div class="bg-white rounded-3 border p-3 mb-4 d-flex gap-3 flex-wrap align-items-center shadow-sm">
+            <input type="text" class="form-control form-control-sm" placeholder="Search SKU or product name..." style="max-width:260px;">
+            <select class="form-select form-select-sm" style="max-width:160px;"><option>All Categories</option><option>Electronics</option><option>Industrial</option><option>Beauty</option><option>Office</option></select>
+            <select class="form-select form-select-sm" style="max-width:140px;"><option>All Status</option><option>Active</option><option>Low Stock</option><option>Out of Stock</option></select>
+          </div>
+
+          <div class="product-row-card">
+            <div class="product-thumb p-0 overflow-hidden" style="width:48px; height:48px; border-radius:8px; flex-shrink:0;">
+              <img src="images/prod-router.webp" alt="Router" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Industrial Wireless Router X900</div>
+              <div class="text-muted" style="font-size:.75rem;">SKU: <strong>EL-9024</strong> &bull; Electronics &bull; MOQ: 10 Units</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="fw-bold" style="color:#E8752A">$185.00</div>
+              <div class="text-muted" style="font-size:.7rem;">Tier 1 Wholesale</div>
+            </div>
+            <div class="text-center px-3">
+              <span class="badge bg-success-subtle text-success">Active Listing</span>
+              <div class="text-muted" style="font-size:.7rem;margin-top:2px;">248 in stock</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+
+          <div class="product-row-card">
+            <div class="product-thumb p-0 overflow-hidden" style="width:48px; height:48px; border-radius:8px; flex-shrink:0;">
+              <img src="images/prod-serum.webp" alt="Botanical Serum" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Botanical Facial Serum (100ml)</div>
+              <div class="text-muted" style="font-size:.75rem;">SKU: <strong>BT-1201</strong> &bull; Cosmetics &bull; MOQ: 50 Units</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="fw-bold" style="color:#E8752A">$12.50</div>
+              <div class="text-muted" style="font-size:.7rem;">Tier 1 Wholesale</div>
+            </div>
+            <div class="text-center px-3">
+              <span class="badge bg-warning-subtle text-warning"><i class="fas fa-exclamation-triangle"></i> Low Stock</span>
+              <div class="text-muted" style="font-size:.7rem;margin-top:2px;">34 in stock</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+
+          <div class="product-row-card">
+            <div class="product-thumb p-0 overflow-hidden" style="width:48px; height:48px; border-radius:8px; flex-shrink:0;">
+              <img src="images/showcase-1.webp" alt="Executive Chair" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Ergonomic Executive Chair Pro</div>
+              <div class="text-muted" style="font-size:.75rem;">SKU: <strong>OF-5510</strong> &bull; Office Supplies &bull; MOQ: 5 Units</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="fw-bold" style="color:#E8752A">$74.50</div>
+              <div class="text-muted" style="font-size:.7rem;">Tier 1 Wholesale</div>
+            </div>
+            <div class="text-center px-3">
+              <span class="badge bg-success-subtle text-success">Active Listing</span>
+              <div class="text-muted" style="font-size:.7rem;margin-top:2px;">125 in stock</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+
+          <div class="product-row-card">
+            <div class="product-thumb p-0 overflow-hidden" style="width:48px; height:48px; border-radius:8px; flex-shrink:0;">
+              <img src="images/prod-drill.webp" alt="Drill Set" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Precision Industrial Drill Set Pro</div>
+              <div class="text-muted" style="font-size:.75rem;">SKU: <strong>IN-3320</strong> &bull; Industrial Equipment &bull; MOQ: 5 Units</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="fw-bold" style="color:#E8752A">$220.00</div>
+              <div class="text-muted" style="font-size:.7rem;">Tier 1 Wholesale</div>
+            </div>
+            <div class="text-center px-3">
+              <span class="badge bg-success-subtle text-success">Active Listing</span>
+              <div class="text-muted" style="font-size:.7rem;margin-top:2px;">60 in stock</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-edit"></i> Edit</button>
+              <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+
+          <div class="product-row-card">
+            <div class="product-thumb p-0 overflow-hidden" style="width:48px; height:48px; border-radius:8px; flex-shrink:0;">
+              <img src="images/prod-olive-oil.webp" alt="Olive Oil" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+            <div class="flex-grow-1">
+              <div class="fw-bold small">Cold-Pressed Organic Olive Oil (5L)</div>
+              <div class="text-muted" style="font-size:.75rem;">SKU: <strong>AG-7701</strong> &bull; Food &amp; Agri &bull; MOQ: 20 Units</div>
+            </div>
+            <div class="text-center px-3">
+              <div class="fw-bold" style="color:#E8752A">$38.00</div>
+              <div class="text-muted" style="font-size:.7rem;">Tier 1 Wholesale</div>
+            </div>
+            <div class="text-center px-3">
+              <span class="badge bg-danger-subtle text-danger">Out of Stock</span>
+              <div class="text-muted" style="font-size:.7rem;margin-top:2px;">0 in stock</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-redo"></i> Restock</button>
+              <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: ORDER FULFILLMENT -->
+        <div class="dashboard-panel" id="panel-orders">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Wholesale Order Fulfillment Center</h5>
+              <span class="text-muted small">Manage, approve, pack, and dispatch incoming corporate buyer orders</span>
+            </div>
+            <button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-file-export me-1"></i> Export Fulfillment Log</button>
+          </div>
+
+          <div class="d-flex gap-2 mb-4 flex-wrap">
+            <button class="btn btn-sm" onclick="window.location.href='404.html'"style="background:#E8752A;color:#fff;border-radius:50px;">All Incoming Orders (14)</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="window.location.href='404.html'" style="border-radius:50px;">Needs Dispatch (5)</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="window.location.href='404.html'" style="border-radius:50px;">In Transit (6)</button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="window.location.href='404.html'" style="border-radius:50px;">Fulfilled (3)</button>
+          </div>
+
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Buyer Company</th>
+                    <th>Product &amp; Quantity</th>
+                    <th>Order Amount</th>
+                    <th>Escrow Payment</th>
+                    <th>Fulfillment Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9024</span></td>
+                    <td>Apex Global Distribution</td>
+                    <td>Industrial Wireless Router X900 (50 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$9,250.00</td>
+                    <td><span class="badge bg-success-subtle text-success"><i class="fas fa-shield-alt me-1"></i> Verified</span></td>
+                    <td><span class="badge bg-warning text-dark">Awaiting Dispatch</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Dispatch Freight</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9023</span></td>
+                    <td>Luxe Retail Group</td>
+                    <td>Botanical Facial Serum (500 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$6,250.00</td>
+                    <td><span class="badge bg-success-subtle text-success"><i class="fas fa-shield-alt me-1"></i> Verified</span></td>
+                    <td><span class="badge bg-info text-dark">Packaging</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'">Print Label</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9022</span></td>
+                    <td>Zenith Pharma Pvt Ltd</td>
+                    <td>Surgical Grade Gloves (2,000 Boxes)</td>
+                    <td class="fw-bold" style="color:#E8752A">$14,800.00</td>
+                    <td><span class="badge bg-success-subtle text-success"><i class="fas fa-shield-alt me-1"></i> Verified</span></td>
+                    <td><span class="badge bg-warning text-dark">Processing</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Approve Order</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#ORD-9021</span></td>
+                    <td>Metropolis Office Depot</td>
+                    <td>Ergonomic Executive Chair (120 Units)</td>
+                    <td class="fw-bold" style="color:#E8752A">$8,940.00</td>
+                    <td><span class="badge bg-success-subtle text-success"><i class="fas fa-shield-alt me-1"></i> Released</span></td>
+                    <td><span class="badge bg-success">Delivered &amp; Paid</span></td>
+                    <td><button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-file-invoice"></i> Invoice</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: RFQ BIDS & QUOTES -->
+        <div class="dashboard-panel" id="panel-rfq">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Buyer Request for Quote (RFQ) Manager</h5>
+              <span class="text-muted small">Review custom volume discount requests from corporate buyers and submit bids</span>
+            </div>
+            <button class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;" onclick="window.location.href='404.html'"><i class="fas fa-file-contract me-1"></i> Export RFQs</button>
+          </div>
+
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>RFQ Ref</th>
+                    <th>Buyer / Company</th>
+                    <th>Requested Item &amp; Qty</th>
+                    <th>Target Price</th>
+                    <th>Your Counter Offer</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9901</span></td>
+                    <td>Apex Global Distribution</td>
+                    <td>Industrial Wireless Router X900 (500 Units)</td>
+                    <td>$160.00 / unit</td>
+                    <td class="fw-bold text-success">$165.00 / unit</td>
+                    <td><span class="badge bg-success-subtle text-success border border-success"><i class="fas fa-check-circle me-1"></i> Bid Accepted</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Create Order</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9884</span></td>
+                    <td>Luxe Retail Group</td>
+                    <td>Botanical Facial Serum (1,000 Units)</td>
+                    <td>$9.50 / unit</td>
+                    <td class="fw-bold text-muted">—</td>
+                    <td><span class="badge bg-warning-subtle text-warning border border-warning"><i class="fas fa-clock me-1"></i> Action Needed</span></td>
+                    <td><button class="btn btn-sm btn-warning" onclick="window.location.href='404.html'">Submit Counter Offer</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9850</span></td>
+                    <td>Metro Construction Co</td>
+                    <td>Precision Industrial Drill Set (150 Sets)</td>
+                    <td>$195.00 / unit</td>
+                    <td class="fw-bold text-muted">—</td>
+                    <td><span class="badge bg-warning-subtle text-warning border border-warning"><i class="fas fa-clock me-1"></i> Action Needed</span></td>
+                    <td><button class="btn btn-sm btn-warning" onclick="window.location.href='404.html'">Submit Counter Offer</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: SALES ANALYTICS -->
+        <div class="dashboard-panel" id="panel-analytics">
+          <div class="mb-4">
+            <h5 class="fw-bold mb-1">Sales &amp; Revenue Analytics</h5>
+            <span class="text-muted small">Deep insights into your store revenue, bulk order trends, and top products</span>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="metric-tile"><div class="metric-num">$142K</div><div class="metric-lbl">Gross Sales MTD</div></div></div>
+            <div class="col-6 col-md-3"><div class="metric-tile"><div class="metric-num">348</div><div class="metric-lbl">Total Bulk Orders</div></div></div>
+            <div class="col-6 col-md-3"><div class="metric-tile"><div class="metric-num">$410</div><div class="metric-lbl">Avg Order Value</div></div></div>
+            <div class="col-6 col-md-3"><div class="metric-tile"><div class="metric-num">98.2%</div><div class="metric-lbl">On-Time Shipment</div></div></div>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8"><div class="p-4 bg-white rounded-3 border shadow-sm"><h6 class="fw-bold mb-3">Revenue Growth Trend — 2026</h6><canvas id="analyticsRevenueChart" height="200"></canvas></div></div>
+            <div class="col-lg-4"><div class="p-4 bg-white rounded-3 border shadow-sm h-100"><h6 class="fw-bold mb-3">Revenue Share by Category</h6><canvas id="analyticsCategoryChart" height="200"></canvas></div></div>
+          </div>
+
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <h6 class="fw-bold mb-4">Top Grossing Listed SKUs</h6>
+            <div class="mb-3"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Industrial Wireless Router X900</span><span style="color:#E8752A">$52,400</span></div><div class="progress" style="height:8px;border-radius:50px;"><div class="progress-bar bar-animated" style="width:85%;background:#E8752A;border-radius:50px;"></div></div></div>
+            <div class="mb-3"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Precision Industrial Drill Set</span><span style="color:#E8752A">$38,700</span></div><div class="progress" style="height:8px;border-radius:50px;"><div class="progress-bar bar-animated" style="width:63%;background:#E8752A;border-radius:50px;"></div></div></div>
+            <div class="mb-3"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Ergonomic Executive Chair Pro</span><span style="color:#E8752A">$28,200</span></div><div class="progress" style="height:8px;border-radius:50px;"><div class="progress-bar bar-animated" style="width:45%;background:#E8752A;border-radius:50px;"></div></div></div>
+            <div class="mb-0"><div class="d-flex justify-content-between small fw-semibold mb-1"><span>Botanical Facial Serum</span><span style="color:#E8752A">$17,500</span></div><div class="progress" style="height:8px;border-radius:50px;"><div class="progress-bar bar-animated" style="width:28%;background:#E8752A;border-radius:50px;"></div></div></div>
+          </div>
+        </div>
+
+        <!-- PANEL 6: PAYOUTS & FINANCE -->
+        <div class="dashboard-panel" id="panel-payouts">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Payouts &amp; Financial Earnings</h5>
+              <span class="text-muted small">Manage bank payouts, view escrow releases, and download transaction history</span>
+            </div>
+            <button class="btn btn-sm btn-success" onclick="window.location.href='404.html'"><i class="fas fa-university me-1"></i> Request Instant Bank Payout</button>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <div class="col-md-4">
+              <div class="p-4 bg-white rounded-3 border text-center shadow-sm">
+                <div class="text-muted small fw-semibold">Available for Payout</div>
+                <div class="fs-2 fw-bold text-success">$28,450.00</div>
+                <span class="badge bg-success-subtle text-success small mt-1">Ready for Transfer</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 bg-white rounded-3 border text-center shadow-sm">
+                <div class="text-muted small fw-semibold">Pending Escrow Release</div>
+                <div class="fs-2 fw-bold text-warning">$14,800.00</div>
+                <span class="badge bg-warning-subtle text-warning small mt-1">Clears upon delivery</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="p-4 bg-white rounded-3 border text-center shadow-sm">
+                <div class="text-muted small fw-semibold">Lifetime Earnings Paid Out</div>
+                <div class="fs-2 fw-bold" style="color:#E8752A;">$114,400.00</div>
+                <span class="badge bg-light text-dark small mt-1">Verified Bank Transfers</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <h6 class="fw-bold mb-3"><i class="fas fa-history text-primary me-2"></i>Bank Payout History</h6>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Payout Ref</th>
+                    <th>Payout Date</th>
+                    <th>Payout Amount</th>
+                    <th>Destination Bank</th>
+                    <th>Status</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">#TRX-8821</td>
+                    <td>Aug 15, 2026</td>
+                    <td class="fw-bold text-success">$24,500.00</td>
+                    <td>Chase Bank Commercial (•••• 4821)</td>
+                    <td><span class="badge bg-success">Completed</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-file-pdf text-danger me-1"></i> PDF</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#TRX-8790</td>
+                    <td>Aug 01, 2026</td>
+                    <td class="fw-bold text-success">$38,200.00</td>
+                    <td>Chase Bank Commercial (•••• 4821)</td>
+                    <td><span class="badge bg-success">Completed</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-file-pdf text-danger me-1"></i> PDF</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#TRX-8740</td>
+                    <td>Jul 15, 2026</td>
+                    <td class="fw-bold text-success">$51,700.00</td>
+                    <td>Chase Bank Commercial (•••• 4821)</td>
+                    <td><span class="badge bg-success">Completed</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-file-pdf text-danger me-1"></i> PDF</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 7: STOREFRONT & SETTINGS -->
+        <div class="dashboard-panel" id="panel-settings">
+          <div class="mb-4">
+            <h5 class="fw-bold mb-1">Manufacturer Storefront &amp; Settings</h5>
+            <span class="text-muted small">Manage your business details, verified manufacturer status, bank payout account, and notification preferences</span>
+          </div>
+
+          <div class="settings-section">
+            <h6><i class="fas fa-store me-2" style="color:#E8752A"></i>Business Profile &amp; Manufacturer Verification</h6>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label small fw-semibold">Company / Brand Name</label><input type="text" class="form-control form-control-sm" value="TechNova Wholesale Ltd."></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Business Email</label><input type="email" class="form-control form-control-sm" value="sales@technova.com"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Phone Number</label><input type="tel" class="form-control form-control-sm" id="input-seller-phone" value="+1 (555) 210-9087" oninput="this.value=this.value.replace(/[a-zA-Z]/g,'')"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Tax ID / EIN Number</label><input type="text" class="form-control form-control-sm" value="EIN-9948210-US"></div>
+              <div class="col-12"><label class="form-label small fw-semibold">Factory / Warehouse Address</label><textarea class="form-control form-control-sm" rows="2">1482 Commerce Drive, Suite 400, Chicago, IL 60601</textarea></div>
+            </div>
+            <button class="btn btn-sm mt-3" style="background:#E8752A;color:#fff;border-radius:8px;" onclick="alert('Business profile updated!')">Save Business Profile</button>
+          </div>
+
+          <div class="settings-section">
+            <h6><i class="fas fa-university me-2" style="color:#E8752A"></i>Bank Account &amp; Payout Settings</h6>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label small fw-semibold">Linked Bank Account</label><input type="text" class="form-control form-control-sm" value="Chase Commercial Bank (•••• 4821)" readonly></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Payout Currency</label><select class="form-select form-select-sm"><option selected>USD — US Dollar</option><option>EUR — Euro</option></select></div>
+            </div>
+            <button class="btn btn-sm btn-outline-dark mt-3" style="border-radius:8px;" onclick="alert('Bank modification form opened')"><i class="fas fa-plus me-1"></i> Update Bank Account</button>
+          </div>
+
+          <div class="settings-section mb-0">
+            <h6><i class="fas fa-bell me-2" style="color:#E8752A"></i>Seller Notification Preferences</h6>
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-center"><div><div class="fw-semibold small">New Order Alerts</div><div class="text-muted" style="font-size:.75rem;">Get notified instantly when a new bulk wholesale order arrives</div></div><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.2rem;cursor:pointer;"></div></div>
+              <div class="d-flex justify-content-between align-items-center"><div><div class="fw-semibold small">Low Stock Alerts</div><div class="text-muted" style="font-size:.75rem;">Alert when any SKU inventory drops below safety buffer (35 units)</div></div><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.2rem;cursor:pointer;"></div></div>
+              <div class="d-flex justify-content-between align-items-center"><div><div class="fw-semibold small">Weekly Sales Report</div><div class="text-muted" style="font-size:.75rem;">Email report every Monday at 9:00 AM</div></div><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked style="width:2.4rem;height:1.2rem;cursor:pointer;"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    var panelTitles = {
+      'panel-overview':  'Store Overview',
+      'panel-products':  'Inventory & Listed SKUs',
+      'panel-orders':    'Order Fulfillment Center',
+      'panel-rfq':       'RFQ Bids & Quotes',
+      'panel-analytics': 'Sales & Revenue Analytics',
+      'panel-payouts':   'Payouts & Finance',
+      'panel-settings':  'Storefront & Settings'
+    };
+
+    function switchPanel(panelId) {
+      document.querySelectorAll('.sidebar-link').forEach(function(l){ l.classList.remove('active'); });
+      document.querySelectorAll('.dashboard-panel').forEach(function(p){ p.classList.remove('panel-active'); p.style.display='none'; });
+      var panel = document.getElementById(panelId);
+      if (panel) { panel.style.display='block'; void panel.offsetWidth; panel.classList.add('panel-active'); }
+      var link = document.querySelector('[data-panel="' + panelId + '"]');
+      if (link) link.classList.add('active');
+      var titleEl = document.getElementById('panel-title');
+      if (titleEl) titleEl.textContent = panelTitles[panelId] || 'Seller Portal';
+      if (panelId === 'panel-analytics') initAnalyticsCharts();
+      if (typeof closeDashboardSidebar === 'function') closeDashboardSidebar();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      checkProtectedDashboard('SELLER');
+      var user = authState.currentUser;
+      if (user) {
+        if (document.getElementById('seller-display-name')) {
+          document.getElementById('seller-display-name').textContent = user.company || user.name;
+        }
+        if (document.getElementById('seller-display-email')) {
+          document.getElementById('seller-display-email').textContent = user.email || 'sales@technova.com';
+        }
+        if (document.getElementById('seller-avatar-letter')) {
+          document.getElementById('seller-avatar-letter').textContent = (user.company || user.name).charAt(0).toUpperCase();
+        }
+      }
+      document.querySelectorAll('.sidebar-link[data-panel]').forEach(function(link) {
+        link.addEventListener('click', function(e) { e.preventDefault(); switchPanel(this.dataset.panel); });
+      });
+      initOverviewCharts();
+    });
+
+    function initOverviewCharts() {
+      var ctxRev = document.getElementById('sellerRevenueChart');
+      if (ctxRev && !ctxRev._inited) {
+        ctxRev._inited = true;
+        new Chart(ctxRev.getContext('2d'), {
+          type: 'line',
+          data: { 
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'], 
+            datasets: [{ 
+              label: 'Wholesale Sales ($)', 
+              data: [42000, 58000, 75000, 68000, 92000, 115000, 128000, 142850], 
+              borderColor: '#E8752A', 
+              backgroundColor: 'rgba(232,117,42,0.1)', 
+              fill: true, 
+              tension: 0.4, 
+              pointBackgroundColor: '#E8752A', 
+              pointRadius: 4 
+            }] 
+          },
+          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+        });
+      }
+      var ctxCat = document.getElementById('sellerCategoryChart');
+      if (ctxCat && !ctxCat._inited) {
+        ctxCat._inited = true;
+        new Chart(ctxCat.getContext('2d'), {
+          type: 'doughnut',
+          data: { 
+            labels: ['Direct Wholesale','B2B Marketplace','RFQ Contracts'], 
+            datasets: [{ 
+              data: [55, 30, 15], 
+              backgroundColor: ['#E8752A','#111111','#20c997'], 
+              borderWidth: 0 
+            }] 
+          },
+          options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, cutout: '68%' }
+        });
+      }
+    }
+
+    var analyticsInited = false;
+    function initAnalyticsCharts() {
+      if (analyticsInited) return;
+      analyticsInited = true;
+      var ctxA = document.getElementById('analyticsRevenueChart');
+      if (ctxA) {
+        new Chart(ctxA.getContext('2d'), { 
+          type: 'bar', 
+          data: { 
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'], 
+            datasets: [{ 
+              label: 'Revenue ($)', 
+              data: [42000,58000,75000,68000,92000,115000,128000,142850], 
+              backgroundColor: 'rgba(232,117,42,0.85)', 
+              borderRadius: 8 
+            }] 
+          }, 
+          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } 
+        });
+      }
+      var ctxB = document.getElementById('analyticsCategoryChart');
+      if (ctxB) {
+        new Chart(ctxB.getContext('2d'), { 
+          type: 'doughnut', 
+          data: { 
+            labels: ['Electronics','Industrial','Office','Beauty'], 
+            datasets: [{ 
+              data: [45, 25, 18, 12], 
+              backgroundColor: ['#E8752A','#111111','#ffc107','#20c997'], 
+              borderWidth: 0 
+            }] 
+          }, 
+          options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, cutout: '68%' } 
+        });
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesale Blog &amp; Industry Insights | Stackly Wholesale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ═══════════════════════════════════════════════════
+       SECTION 1 — FEATURED INTEL MAGAZINE LAYOUT
+       Style: Dark editorial full-bleed magazine grid
+       (Left: giant article, Right: stacked micro-reads)
+    ═══════════════════════════════════════════════════ */
+    .intel-section {
+      background: #111318;
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .intel-section::before {
+      content: 'INTEL';
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 14rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.02);
+      letter-spacing: 0.5rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Featured Large Article Card */
+    .intel-main-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 520px;
+      cursor: pointer;
+    }
+    .intel-main-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .intel-main-card:hover img { transform: scale(1.04); }
+    .intel-main-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    }
+    .intel-main-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2.2rem;
+    }
+    .intel-main-content .reading-time {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Stacked Mini Reads */
+    .intel-mini-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .intel-mini-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(232,117,42,0.4);
+      transform: translateX(4px);
+    }
+    .intel-mini-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: rgba(232,117,42,0.3);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .intel-mini-card:hover .intel-mini-num { color: #E8752A; }
+    .intel-mini-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .intel-mini-meta {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.45);
+      font-weight: 500;
+    }
+
+    /* Section divider ticker */
+    .intel-ticker {
+      background: #E8752A;
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 3rem;
+    }
+    .intel-ticker-inner {
+      display: inline-flex;
+      gap: 3rem;
+      animation: tickerScroll 20s linear infinite;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .intel-ticker-item {
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+    .intel-ticker-dot {
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SECTION 2 — WHOLESALE KNOWLEDGE HUB + NEWSLETTER
+       Style: Split mosaic — left warm beige knowledge cards,
+              right full-height dark newsletter capture panel
+    ═══════════════════════════════════════════════════ */
+    .hub-section {
+      display: flex;
+      min-height: 700px;
+      position: relative;
+    }
+
+    /* Left — Mosaic Knowledge Panel */
+    .hub-left {
+      background: #fdf8f3;
+      width: 58%;
+      padding: 5rem 4rem;
+      position: relative;
+    }
+    .hub-left::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      background: linear-gradient(to right, transparent, #fdf8f3);
+      z-index: 2;
+    }
+    .hub-topic-card {
+      border-radius: 18px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+    .hub-topic-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: rgba(232,117,42,0.06);
+      border-radius: 18px;
+    }
+    .hub-topic-card:hover::before { opacity: 1; }
+    .hub-topic-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(232,117,42,0.1); }
+
+    .hub-tc-1 { background: #fff; border: 1px solid #f0e6d8; }
+    .hub-tc-2 { background: #111; color: #fff; }
+    .hub-tc-3 { background: #fff; border: 1px solid #f0e6d8; }
+    .hub-tc-4 { background: linear-gradient(135deg, #E8752A, #ff9f59); color: #fff; }
+
+    .hub-topic-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+    .hub-tc-1 .hub-topic-icon { background: #fff3ea; color: #E8752A; }
+    .hub-tc-2 .hub-topic-icon { background: rgba(232,117,42,0.15); color: #E8752A; }
+    .hub-tc-3 .hub-topic-icon { background: #eef2ff; color: #6366f1; }
+    .hub-tc-4 .hub-topic-icon { background: rgba(255,255,255,0.2); color: #fff; }
+
+    /* Right — Newsletter Capture Panel */
+    .hub-right {
+      background: linear-gradient(160deg, #0f1117 0%, #1c1f2e 100%);
+      width: 42%;
+      padding: 5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hub-right::before {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      right: -150px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(232,117,42,0.18) 0%, transparent 65%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hub-newsletter-img {
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .hub-newsletter-img img { display: block; width: 100%; max-height: 180px; object-fit: cover; }
+    .hub-newsletter-img-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 1rem;
+    }
+
+    .hub-newsletter-input {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .hub-newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
+    .hub-newsletter-input:focus { border-color: #E8752A; }
+
+    .hub-perk-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+      .hub-section { flex-direction: column; }
+      .hub-left { width: 100%; }
+      .hub-right { width: 100%; padding: 4rem 2rem; }
+      .hub-left::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INFORMATION BAR -->
+  <div class="top-info-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-left">
+        <span class="top-info-item"><i class="fas fa-phone-alt"></i> Call Us: +1 (800) 555-STACK</span>
+        <span class="top-info-item"><i class="fas fa-envelope"></i> Email: wholesale@stackly.com</span>
+      </div>
+      <div class="top-right d-flex gap-3">
+        <a href="customer-dashboard.html" class="top-info-item"><i class="fas fa-user-check"></i> Buyer Portal</a>
+        <a href="seller-dashboard.html" class="top-info-item"><i class="fas fa-store"></i> Seller Portal</a>
+        <a href="#" class="top-info-item" onclick="toggleCartDrawer()"><i class="fas fa-heart"></i> Wishlist (<span id="header-wishlist-count">0</span>)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <!-- Mobile Brand Logo -->
+        <div class="col-auto d-lg-none">
+          <a href="index.html" class="brand-logo mobile-header-logo">
+            <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Search Bar -->
+        <div class="col-lg-7 col-12 d-none d-lg-block">
+          <div class="header-search-container">
+            <select class="category-dropdown-select">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion</option>
+              <option value="grocery">Food & Beverage</option>
+              <option value="industrial">Industrial</option>
+            </select>
+            <input type="text" class="search-input-field" placeholder="Search 25,000+ wholesale products & verified suppliers...">
+            <button class="search-submit-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <!-- Header Actions (Account, Cart, Mobile Menu Button) -->
+        <div class="col-lg-4 col-auto">
+          <div class="header-actions">
+            <a href="login.html" class="action-icon-btn d-none d-sm-flex">
+              <div class="icon-wrapper"><i class="fas fa-user"></i></div>
+              <div class="action-text">
+                <span class="label">Account</span>
+                <span class="val">Login / Join</span>
+              </div>
+            </a>
+            <div class="action-icon-btn" onclick="toggleCartDrawer()" style="cursor: pointer;">
+              <div class="icon-wrapper">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge-count" id="header-cart-count">0</span>
+              </div>
+              <div class="action-text d-none d-sm-flex">
+                <span class="label">Bulk Cart</span>
+                <span class="val">$0.00</span>
+              </div>
+            </div>
+            <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle Mobile Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLACK MAIN NAVIGATION BAR -->
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-menu-item"><a href="index.html" class="nav-menu-link">Home</a></li>
+          <li class="nav-menu-item"><a href="about.html" class="nav-menu-link">About</a></li>
+          <li class="nav-menu-item"><a href="shop.html" class="nav-menu-link">Shop</a></li>
+          <li class="nav-menu-item"><a href="services.html" class="nav-menu-link">Services</a></li>
+          <li class="nav-menu-item"><a href="blog.html" class="nav-menu-link active">Blog</a></li>
+          <li class="nav-menu-item"><a href="contact.html" class="nav-menu-link">Contact</a></li>
+        </ul>
+        <div class="auth-nav-btns" id="nav-auth-container">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+      <a href="index.html" class="brand-logo mobile-drawer-logo">
+        <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+      </a>
+      <button class="btn text-white fs-4 p-0" onclick="toggleMobileNav()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="list-unstyled mb-4">
+      <li class="py-2 border-bottom border-secondary"><a href="index.html" class="text-white fw-bold">Home</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="about.html" class="text-white fw-bold">About</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="shop.html" class="text-white fw-bold">Shop Marketplace</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="services.html" class="text-white fw-bold">Services</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="blog.html" class="text-white fw-bold">Wholesale Blog</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="contact.html" class="text-white fw-bold">Contact Support</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-light">Login</a>
+      <a href="signup.html" class="btn btn-primary-orange">Become a Seller</a>
+    </div>
+  </div>
+
+  <!-- BLOG HERO -->
+  <section class="py-5 text-white position-relative d-flex align-items-center" style="min-height:65vh; background:linear-gradient(rgba(17,17,17,0.85),rgba(17,17,17,0.85)), url('images/blog-hero-bg.webp') center/cover;">
+    <div class="container text-center py-5">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3"><i class="fas fa-newspaper me-1"></i> B2B Industry Insights</span>
+      <h1 class="display-3 fw-extrabold mb-3">Wholesale &amp; Trade Insights</h1>
+      <p class="lead text-light fs-4 mx-auto mb-4" style="max-width:750px;">Stay updated on market trends, sourcing strategies, global logistics, and supply chain optimization.</p>
+      <div class="d-flex justify-content-center align-items-center gap-2 small text-warning fw-bold">
+        <a href="index.html" class="text-white text-decoration-underline">Home</a> <i class="fas fa-chevron-right fs-6"></i> <span>Wholesale Blog</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       NEW SECTION 1: FEATURED INTEL — DARK EDITORIAL MAGAZINE LAYOUT
+       Style: Dark editorial, scrolling ticker, giant featured + stacked micro-reads
+  ═══════════════════════════════════════════════ -->
+  <section class="intel-section">
+
+    <!-- Breaking News Ticker -->
+    <div class="intel-ticker">
+      <div class="intel-ticker-inner">
+        <span class="intel-ticker-item">Breaking: Global Freight Rates Drop 18% Q3 2026</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">China Factory Output Hits 3-Year High</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">US Import Tariff Review for Electronics Begins August</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">Stackly RFQ Volume Up 42% YoY — Record Wholesale Orders</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">Breaking: Global Freight Rates Drop 18% Q3 2026</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">China Factory Output Hits 3-Year High</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">US Import Tariff Review for Electronics Begins August</span>
+        <span class="intel-ticker-dot">◆</span>
+        <span class="intel-ticker-item">Stackly RFQ Volume Up 42% YoY — Record Wholesale Orders</span>
+        <span class="intel-ticker-dot">◆</span>
+      </div>
+    </div>
+
+    <div class="container position-relative" style="z-index:2;">
+      <!-- Section Label -->
+      <div class="d-flex align-items-center justify-content-between mb-4" data-aos="fade-up">
+        <div class="d-flex align-items-center gap-3">
+          <div style="width:4px; height:36px; background:#E8752A; border-radius:4px;"></div>
+          <div>
+            <div class="text-uppercase fw-extrabold text-white" style="letter-spacing:2px; font-size:0.75rem; color:rgba(255,255,255,0.5) !important;">Editor's Pick</div>
+            <h2 class="fw-extrabold text-white mb-0" style="font-size:1.6rem;">Wholesale Intelligence Briefing</h2>
+          </div>
+        </div>
+        <a href="404.html" class="btn btn-outline-light btn-sm fw-bold px-4 d-none d-md-inline-flex align-items-center gap-2"><i class="fas fa-rss"></i> All Articles</a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Left: Giant Featured Article -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="intel-main-card">
+            <img src="images/blog-supply-chain.webp" alt="Supply Chain Intelligence 2026">
+            <div class="intel-main-overlay"></div>
+            <div class="intel-main-content">
+              <span class="badge bg-warning text-dark fw-bold mb-3"><i class="fas fa-fire me-1"></i> COVER STORY</span>
+              <div class="reading-time mb-2"><i class="fas fa-clock me-1"></i> 8 min read &nbsp;·&nbsp; Supply Chain</div>
+              <h3 class="fw-extrabold text-white mb-3" style="line-height:1.3;">
+                How the 2026 Global Supply Chain Reset Is Reshaping Wholesale Procurement Forever
+              </h3>
+              <p class="small mb-4" style="color:rgba(255,255,255,0.72); line-height:1.6;">
+                The post-pandemic era has permanently altered the way manufacturers and B2B buyers negotiate, source, and ship bulk orders — and Stackly is at the centre of this transformation.
+              </p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                  <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#E8752A,#ff9f59);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:0.8rem;">DK</div>
+                  <div>
+                    <div class="small fw-bold text-white">David Kimura</div>
+                    <div class="small" style="color:rgba(255,255,255,0.5);">Chief Procurement Editor</div>
+                  </div>
+                </div>
+                <a href="404.html" class="btn btn-primary-orange btn-sm fw-bold ms-auto px-4">Read Now <i class="fas fa-arrow-right ms-1"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Stacked Mini Reads -->
+        <div class="col-lg-6 d-flex flex-column gap-3" data-aos="fade-left">
+
+          <!-- Top — Full width featured stat banner -->
+          <div class="p-4 rounded-3 d-flex align-items-center gap-4" style="background:rgba(232,117,42,0.1); border:1px solid rgba(232,117,42,0.25);">
+            <div style="font-size:2.8rem;font-weight:900;color:#E8752A;line-height:1;">42%</div>
+            <div>
+              <div class="fw-bold text-white" style="font-size:1rem;">YoY Growth in Stackly RFQ Volume</div>
+              <div class="small" style="color:rgba(255,255,255,0.55);">Record-breaking B2B quote activity across electronics, fashion, and industrial segments in Q2 2026.</div>
+            </div>
+          </div>
+
+          <!-- Mini Read 1 -->
+          <a href="404.html" class="intel-mini-card">
+            <div class="intel-mini-num">01</div>
+            <div>
+              <div class="intel-mini-title">China's Pearl River Delta Manufacturing Belt: What Buyers Must Know in 2026</div>
+              <div class="intel-mini-meta"><i class="fas fa-clock me-1"></i>5 min &nbsp;·&nbsp; Sourcing Intelligence</div>
+            </div>
+          </a>
+
+          <!-- Mini Read 2 -->
+          <a href="404.html" class="intel-mini-card">
+            <div class="intel-mini-num">02</div>
+            <div>
+              <div class="intel-mini-title">Escrow vs. Letter of Credit: Which Trade Finance Method Protects Bulk Buyers More?</div>
+              <div class="intel-mini-meta"><i class="fas fa-clock me-1"></i>6 min &nbsp;·&nbsp; Trade Finance</div>
+            </div>
+          </a>
+
+          <!-- Mini Read 3 -->
+          <a href="404.html" class="intel-mini-card">
+            <div class="intel-mini-num">03</div>
+            <div>
+              <div class="intel-mini-title">MOQ Negotiation Tactics: How Top Procurement Managers Lock Better Factory Terms</div>
+              <div class="intel-mini-meta"><i class="fas fa-clock me-1"></i>4 min &nbsp;·&nbsp; Negotiation</div>
+            </div>
+          </a>
+
+          <!-- Mini Read 4 -->
+          <a href="404.html" class="intel-mini-card">
+            <div class="intel-mini-num">04</div>
+            <div>
+              <div class="intel-mini-title">Top 8 Incoterms Wholesale Importers Must Understand Before Signing Any Factory Deal</div>
+              <div class="intel-mini-meta"><i class="fas fa-clock me-1"></i>7 min &nbsp;·&nbsp; Compliance</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       NEW SECTION 2: KNOWLEDGE HUB + NEWSLETTER CAPTURE
+       Style: Warm beige mosaic topic tiles LEFT + dark newsletter panel RIGHT
+  ═══════════════════════════════════════════════ -->
+  <section class="hub-section">
+
+    <!-- LEFT: Knowledge Topic Mosaic -->
+    <div class="hub-left" data-aos="fade-right">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3">
+        <i class="fas fa-book-open me-1"></i> Knowledge Hub
+      </span>
+      <h2 class="display-6 fw-extrabold text-dark mb-2">Browse by Wholesale Topic</h2>
+      <p class="text-muted mb-5" style="max-width:480px; line-height:1.7;">
+        Access over 200 expert articles, guides, and market reports covering every aspect of B2B wholesale trade and global sourcing.
+      </p>
+
+      <div class="row g-3">
+        <!-- Tile 1 -->
+        <div class="col-6">
+          <div class="hub-topic-card hub-tc-1" data-aos="zoom-in" data-aos-delay="100">
+            <div class="hub-topic-icon"><i class="fas fa-ship"></i></div>
+            <div class="fw-bold text-dark mb-1" style="font-size:0.95rem;">Freight &amp; Logistics</div>
+            <div class="small text-muted mb-3">Ocean, air, and overland shipping guides for bulk importers.</div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-warning text-dark small fw-bold">38 Articles</span>
+              <i class="fas fa-arrow-right small text-muted ms-auto"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile 2: Dark -->
+        <div class="col-6">
+          <div class="hub-topic-card hub-tc-2" data-aos="zoom-in" data-aos-delay="150">
+            <div class="hub-topic-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="fw-bold text-white mb-1" style="font-size:0.95rem;">Market Trends</div>
+            <div class="small mb-3" style="color:rgba(255,255,255,0.6);">Live data on commodity pricing, tariffs, and trade flows.</div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-warning text-dark small fw-bold">52 Reports</span>
+              <i class="fas fa-arrow-right small text-white ms-auto"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile 3 -->
+        <div class="col-6">
+          <div class="hub-topic-card hub-tc-3" data-aos="zoom-in" data-aos-delay="200">
+            <div class="hub-topic-icon"><i class="fas fa-file-contract"></i></div>
+            <div class="fw-bold text-dark mb-1" style="font-size:0.95rem;">RFQ &amp; Procurement</div>
+            <div class="small text-muted mb-3">How to write winning RFQs and evaluate factory bids effectively.</div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge" style="background:#eef2ff; color:#6366f1; font-size:0.75rem; font-weight:700;">29 Guides</span>
+              <i class="fas fa-arrow-right small text-muted ms-auto"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile 4: Orange gradient -->
+        <div class="col-6">
+          <div class="hub-topic-card hub-tc-4" data-aos="zoom-in" data-aos-delay="250">
+            <div class="hub-topic-icon"><i class="fas fa-industry"></i></div>
+            <div class="fw-bold text-white mb-1" style="font-size:0.95rem;">OEM &amp; Manufacturing</div>
+            <div class="small mb-3" style="color:rgba(255,255,255,0.8);">Private label production, quality audits, and factory due diligence.</div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-white text-dark small fw-bold">41 Deep Dives</span>
+              <i class="fas fa-arrow-right small text-white ms-auto"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom stat strip -->
+      <div class="d-flex gap-4 mt-4 pt-3 border-top" style="border-color:#f0e6d8 !important;">
+        <div>
+          <div class="fw-extrabold fs-4" style="color:#E8752A;">200+</div>
+          <div class="small text-muted fw-semibold">Expert Articles</div>
+        </div>
+        <div>
+          <div class="fw-extrabold fs-4 text-dark">18K+</div>
+          <div class="small text-muted fw-semibold">Monthly Readers</div>
+        </div>
+        <div>
+          <div class="fw-extrabold fs-4 text-dark">Weekly</div>
+          <div class="small text-muted fw-semibold">New Insights</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Newsletter Capture Panel -->
+    <div class="hub-right" data-aos="fade-left">
+      <!-- Featured Article Image -->
+      <div class="hub-newsletter-img">
+        <img src="images/blog-newsletter.webp" alt="Wholesale Industry Newsletter">
+        <div class="hub-newsletter-img-caption">
+          <span class="badge bg-warning text-dark fw-bold small"><i class="fas fa-bolt me-1"></i> Weekly Issue #142 — Live Now</span>
+        </div>
+      </div>
+
+      <h3 class="fw-extrabold text-white mb-2">The Stackly Wholesale Intel</h3>
+      <p class="mb-4" style="color:rgba(255,255,255,0.65); line-height:1.7; font-size:0.92rem;">
+        Every Wednesday, 12,000+ B2B buyers and procurement managers receive our curated briefing on global wholesale pricing shifts, freight alerts, and factory news.
+      </p>
+
+      <!-- Perks -->
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <span class="hub-perk-chip"><i class="fas fa-check-circle text-success"></i> No spam, ever</span>
+        <span class="hub-perk-chip"><i class="fas fa-check-circle text-success"></i> 100% Free</span>
+        <span class="hub-perk-chip"><i class="fas fa-check-circle text-success"></i> Unsubscribe anytime</span>
+      </div>
+
+      <!-- Subscribe Form -->
+      <div class="d-flex flex-column gap-3 mb-4">
+        <input type="text" class="hub-newsletter-input" placeholder="Your full name..." oninput="this.value=this.value.replace(/[^a-zA-Z\s'-]/g,'')">
+        <input type="email" class="hub-newsletter-input" id="hub-news-email" placeholder="Your business email address...">
+        <select class="hub-newsletter-input" style="appearance:none; cursor:pointer;">
+          <option value="" disabled selected>Select your business role...</option>
+          <option>Procurement Manager</option>
+          <option>Wholesale Buyer</option>
+          <option>Manufacturer / Supplier</option>
+          <option>Freight &amp; Logistics Manager</option>
+          <option>E-Commerce Seller</option>
+        </select>
+        <div id="hub-newsletter-msg" class="newsletter-msg" style="display:none;"></div>
+      </div>
+
+      <button class="btn btn-primary-orange w-100 py-3 fw-extrabold" id="hub-newsletter-btn" style="border-radius:12px; font-size:1rem;">
+        <i class="fas fa-paper-plane me-2"></i> Subscribe to Wholesale Intel — Free
+      </button>
+
+      <div class="mt-3 text-center small" style="color:rgba(255,255,255,0.35);">
+        <i class="fas fa-lock me-1"></i> Your data is 100% private. We never sell or share your information.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 3: 8-CARD TRENDS & STRATEGIES GRID
+       Style: Clean high-tech B2B cards with custom WebP images under 100KB
+  ═══════════════════════════════════════════════ -->
+  <section class="blog-cards-section">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">
+          <i class="fas fa-th-large me-1"></i> Industry Analysis &amp; Guides
+        </span>
+        <h2 class="display-5 fw-extrabold text-dark">Latest Wholesale &amp; Supply Chain Articles</h2>
+        <p class="text-muted mx-auto" style="max-width: 680px;">
+          Actionable intelligence, strategy playbooks, and market breakdowns curated for global wholesale leaders.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-1.webp" alt="Automated Robotics in Logistics">
+              <span class="blog-card-category-badge">Logistics</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 18, 2026</span>
+                <span><i class="far fa-clock"></i> 5 min read</span>
+              </div>
+              <h4 class="blog-card-title">Robotic Automation in Wholesale Distribution Warehouses</h4>
+              <p class="blog-card-excerpt">How AI sorting arms and automated guided vehicles are cutting fulfillment times by 40% in enterprise hubs.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="150">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-2.webp" alt="Global Supply Chain Tracking">
+              <span class="blog-card-category-badge">Supply Chain</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 16, 2026</span>
+                <span><i class="far fa-clock"></i> 6 min read</span>
+              </div>
+              <h4 class="blog-card-title">Real-Time Freight Telematics &amp; Node Visibility</h4>
+              <p class="blog-card-excerpt">Leveraging IoT telemetry dashboards to track global ocean containers and predict port bottleneck delays.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-3.webp" alt="Smart Manufacturing AI Quality Control">
+              <span class="blog-card-category-badge">Manufacturing</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 14, 2026</span>
+                <span><i class="far fa-clock"></i> 4 min read</span>
+              </div>
+              <h4 class="blog-card-title">Computer Vision AI Inspection on Electronics Assembly Lines</h4>
+              <p class="blog-card-excerpt">Minimizing batch defect rates with automated optical inspection systems during high-speed OEM runs.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="250">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-4.webp" alt="B2B Negotiation Strategies">
+              <span class="blog-card-category-badge">Strategy</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 12, 2026</span>
+                <span><i class="far fa-clock"></i> 7 min read</span>
+              </div>
+              <h4 class="blog-card-title">Enterprise Contract Terms &amp; Volume Tier Bargaining</h4>
+              <p class="blog-card-excerpt">Negotiation frameworks for procurement directors locking in multi-year MOQ pricing tiers with factories.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-5.webp" alt="Autonomous Freight Drones">
+              <span class="blog-card-category-badge">Innovation</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 10, 2026</span>
+                <span><i class="far fa-clock"></i> 5 min read</span>
+              </div>
+              <h4 class="blog-card-title">Autonomous Drone Shuttles in Metropolitan Port Hubs</h4>
+              <p class="blog-card-excerpt">Replacing urban last-mile congestion with heavy-payload cargo drone networks between container yards.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="350">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-6.webp" alt="Fintech B2B Payments">
+              <span class="blog-card-category-badge">Trade Finance</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 08, 2026</span>
+                <span><i class="far fa-clock"></i> 6 min read</span>
+              </div>
+              <h4 class="blog-card-title">Cross-Border Digital Trade Credit &amp; Instant Liquidity</h4>
+              <p class="blog-card-excerpt">How net-60 financing and digital escrow rails are easing working capital bottlenecks for importers.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-7.webp" alt="Sustainable Green Packaging">
+              <span class="blog-card-category-badge">Sustainability</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 05, 2026</span>
+                <span><i class="far fa-clock"></i> 4 min read</span>
+              </div>
+              <h4 class="blog-card-title">Biodegradable Bulk Packaging in Solar-Powered Facilities</h4>
+              <p class="blog-card-excerpt">Transitioning global freight packaging away from single-use plastics without sacrificing tensile durability.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="450">
+          <div class="blog-grid-card">
+            <div class="blog-card-img-wrapper">
+              <img src="images/blog-card-8.webp" alt="Cybersecurity in B2B Networks">
+              <span class="blog-card-category-badge">Cybersecurity</span>
+            </div>
+            <div class="blog-card-content">
+              <div class="blog-card-meta">
+                <span><i class="far fa-calendar-alt"></i> Aug 02, 2026</span>
+                <span><i class="far fa-clock"></i> 8 min read</span>
+              </div>
+              <h4 class="blog-card-title">Securing B2B EDI Data Exchanges &amp; Supplier Credentials</h4>
+              <p class="blog-card-excerpt">Zero-trust architecture protocols guarding confidential trade agreements and ERP integrations from breach.</p>
+              <div class="blog-card-footer">
+                <a href="404.html" class="blog-read-more-btn">Read Article <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand-title">
+            <a href="index.html" class="brand-logo footer-brand-logo">
+              <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+            </a>
+          </div>
+          <p class="small text-muted mb-3">Stackly Wholesale is a leading enterprise B2B marketplace platform enabling seamless bulk procurement between global manufacturers and business buyers.</p>
+          <div class="social-links">
+            <a href="404.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Marketplace</h6>
+          <ul class="footer-links">
+            <li><a href="shop.html">Browse Shop</a></li>
+            <li><a href="404.html">Electronics</a></li>
+            <li><a href="404.html">Fashion &amp; Apparel</a></li>
+            <li><a href="404.html">Industrial Products</a></li>
+            <li><a href="404.html">Quality Product</a></li>
+            <li><a href="404.html">Seller Details</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="blog.html">Wholesale Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-column-title">Newsletter</h6>
+          <p class="small text-muted">Get weekly wholesale deals &amp; market trends straight to your inbox.</p>
+          <div class="newsletter-box">
+            <input type="email" class="newsletter-input" placeholder="Enter business email...">
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="small">&copy; 2026 Stackly Wholesale Inc. All rights reserved.</div>
+        <div class="small d-flex gap-3">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+          <a href="404.html">Supplier Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART DRAWER -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-bag text-warning me-2"></i> Wholesale Cart</h5>
+      <button class="btn text-white fs-5" onclick="toggleCartDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>Estimated Total:</span>
+        <span class="text-primary" id="cart-drawer-total">$0.00</span>
+      </div>
+      <a href="customer-dashboard.html" class="btn btn-primary-orange w-100 py-3 fw-bold">Proceed to Checkout</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

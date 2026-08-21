@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Stackly Wholesale E-Commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* ── SECTION 1: DARK TECH ECOSYSTEM ── */
+    .ecosystem-section {
+      background: linear-gradient(145deg, #0b0c10 0%, #151821 60%, #0d0e12 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0;
+    }
+
+    .ecosystem-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(232,117,42,0.18) 0%, transparent 70%);
+      top: -150px;
+      right: -150px;
+      pointer-events: none;
+      filter: blur(50px);
+    }
+
+    .eco-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 2.2rem 1.8rem;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      height: 100%;
+    }
+
+    .eco-card:hover {
+      transform: translateY(-8px);
+      border-color: #E8752A;
+      box-shadow: 0 15px 35px rgba(232, 117, 42, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .eco-icon-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(232,117,42,0.25), rgba(232,117,42,0.05));
+      border: 1px solid rgba(232,117,42,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #E8752A;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .eco-card:hover .eco-icon-badge {
+      background: #E8752A;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(232, 117, 42, 0.5);
+    }
+
+    .eco-num {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.08);
+      line-height: 1;
+    }
+
+    .eco-card:hover .eco-num {
+      color: rgba(232, 117, 42, 0.3);
+    }
+
+    .network-media-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(232, 117, 42, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(232, 117, 42, 0.2);
+    }
+
+    .floating-eco-badge {
+      position: absolute;
+      background: rgba(17, 17, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      z-index: 3;
+    }
+    .badge-top-left { top: 20px; left: 20px; }
+    .badge-bottom-right { bottom: 20px; right: 20px; }
+
+    /* ── SECTION 2: MILESTONES & GLOBAL SUPPLY CHAIN ── */
+    .milestones-section {
+      background: #fdfdfd;
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .milestone-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.2rem;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      position: relative;
+      transition: all 0.35s ease;
+      height: 100%;
+    }
+
+    .milestone-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #E8752A, #ff9f59);
+      border-radius: 20px 20px 0 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .milestone-card:hover::before { opacity: 1; }
+
+    .milestone-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(232, 117, 42, 0.12);
+      border-color: rgba(232, 117, 42, 0.3);
+    }
+
+    .milestone-year {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #E8752A;
+      background: #fff3ea;
+      padding: 6px 14px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(232, 117, 42, 0.2);
+    }
+
+    .impact-stat-box {
+      background: linear-gradient(135deg, #111 0%, #1c1c1c 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .impact-val {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #E8752A;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .impact-label {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INFORMATION BAR -->
+  <div class="top-info-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-left">
+        <span class="top-info-item"><i class="fas fa-phone-alt"></i> Call Us: +1 (800) 555-STACK</span>
+        <span class="top-info-item"><i class="fas fa-envelope"></i> Email: wholesale@stackly.com</span>
+      </div>
+      <div class="top-right d-flex gap-3">
+        <a href="customer-dashboard.html" class="top-info-item"><i class="fas fa-user-check"></i> Buyer Portal</a>
+        <a href="seller-dashboard.html" class="top-info-item"><i class="fas fa-store"></i> Seller Portal</a>
+        <a href="#" class="top-info-item" onclick="toggleCartDrawer()"><i class="fas fa-heart"></i> Wishlist (<span id="header-wishlist-count">0</span>)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <!-- Mobile Brand Logo -->
+        <div class="col-auto d-lg-none">
+          <a href="index.html" class="brand-logo mobile-header-logo">
+            <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Search Bar -->
+        <div class="col-lg-7 col-12 d-none d-lg-block">
+          <div class="header-search-container">
+            <select class="category-dropdown-select">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion</option>
+              <option value="grocery">Food & Beverage</option>
+              <option value="industrial">Industrial</option>
+            </select>
+            <input type="text" class="search-input-field" placeholder="Search 25,000+ wholesale products & verified suppliers...">
+            <button class="search-submit-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <!-- Header Actions (Account, Cart, Mobile Menu Button) -->
+        <div class="col-lg-4 col-auto">
+          <div class="header-actions">
+            <a href="login.html" class="action-icon-btn d-none d-sm-flex">
+              <div class="icon-wrapper"><i class="fas fa-user"></i></div>
+              <div class="action-text">
+                <span class="label">Account</span>
+                <span class="val">Login / Join</span>
+              </div>
+            </a>
+            <div class="action-icon-btn" onclick="toggleCartDrawer()" style="cursor: pointer;">
+              <div class="icon-wrapper">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge-count" id="header-cart-count">0</span>
+              </div>
+              <div class="action-text d-none d-sm-flex">
+                <span class="label">Bulk Cart</span>
+                <span class="val">$0.00</span>
+              </div>
+            </div>
+            <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle Mobile Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLACK MAIN NAVIGATION BAR -->
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-menu-item"><a href="index.html" class="nav-menu-link">Home</a></li>
+          <li class="nav-menu-item"><a href="about.html" class="nav-menu-link active">About</a></li>
+          <li class="nav-menu-item"><a href="shop.html" class="nav-menu-link">Shop</a></li>
+          <li class="nav-menu-item"><a href="services.html" class="nav-menu-link">Services</a></li>
+          <li class="nav-menu-item"><a href="blog.html" class="nav-menu-link">Blog</a></li>
+          <li class="nav-menu-item"><a href="contact.html" class="nav-menu-link">Contact</a></li>
+        </ul>
+        <div class="auth-nav-btns" id="nav-auth-container">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+      <a href="index.html" class="brand-logo mobile-drawer-logo">
+        <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+      </a>
+      <button class="btn text-white fs-4 p-0" onclick="toggleMobileNav()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="list-unstyled mb-4">
+      <li class="py-2 border-bottom border-secondary"><a href="index.html" class="text-white fw-bold">Home</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="about.html" class="text-white fw-bold">About</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="shop.html" class="text-white fw-bold">Shop Marketplace</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="services.html" class="text-white fw-bold">Services</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="blog.html" class="text-white fw-bold">Wholesale Blog</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="contact.html" class="text-white fw-bold">Contact Support</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-light">Login</a>
+      <a href="signup.html" class="btn btn-primary-orange">Become a Seller</a>
+    </div>
+  </div>
+
+  <!-- ABOUT HERO -->
+  <section class="py-5 text-white position-relative d-flex align-items-center" style="min-height: 65vh; background: linear-gradient(rgba(17,17,17,0.85), rgba(17,17,17,0.85)), url('images/about-hero-bg.webp') center/cover;">
+    <div class="container text-center py-5">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3" data-aos="zoom-in">
+        <i class="fas fa-building me-1"></i> Enterprise B2B Platform
+      </span>
+      <h1 class="display-3 fw-extrabold mb-3" data-aos="fade-down">About Stackly Wholesale</h1>
+      <p class="lead text-warning fs-4 max-w-700 mx-auto mb-4" data-aos="fade-up" style="max-width: 750px;">Making wholesale commerce faster, smarter and more accessible globally for buyers &amp; manufacturers.</p>
+      <div class="d-flex justify-content-center align-items-center gap-2 small text-warning fw-bold" data-aos="fade-up">
+        <a href="index.html" class="text-white text-decoration-underline">Home</a> <i class="fas fa-chevron-right fs-6"></i> <span>About Stackly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE SECTION -->
+  <section class="py-5 who-we-are-section position-relative">
+    <div class="who-pattern-mesh"></div>
+    <div class="container py-4 position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 who-badge">
+            <i class="fas fa-landmark me-1"></i> Who We Are
+          </span>
+          <h2 class="fw-extrabold display-6 mb-3">Empowering Enterprises &amp; Global Trade Networks</h2>
+          <p class="text-muted lead mb-4" style="font-size: 1.05rem;">
+            Stackly Wholesale was engineered from the ground up to solve modern bulk trading challenges. By combining direct factory sourcing, real-time inventory telemetry, dynamic bulk pricing engines, and enterprise escrow protection, we bridge the gap between world-class manufacturers and B2B enterprise buyers.
+          </p>
+          
+          <!-- 4 Interactive Metric Feature Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="who-stat-card">
+                <div class="who-stat-icon-wrap">
+                  <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div>
+                  <h4 class="who-stat-val">25K+ Products</h4>
+                  <div class="who-stat-label">Across 12 Major Verticals</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="who-stat-card">
+                <div class="who-stat-icon-wrap">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <div>
+                  <h4 class="who-stat-val">120+ Countries</h4>
+                  <div class="who-stat-label">Global Multimodal Ports</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="who-stat-card">
+                <div class="who-stat-icon-wrap">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <div>
+                  <h4 class="who-stat-val">8,500+ Suppliers</h4>
+                  <div class="who-stat-label">ISO 9001 &amp; QC Verified</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="who-stat-card">
+                <div class="who-stat-icon-wrap">
+                  <i class="fas fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h4 class="who-stat-val">$1.2B+ GMV</h4>
+                  <div class="who-stat-label">100% Escrow Protected</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="services.html" class="who-cta-btn">
+              <span>Explore Trade Infrastructure</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="contact.html" class="btn btn-outline-dark px-4 py-3 fw-bold rounded-3">
+              <i class="fas fa-headset me-1"></i> Contact Sourcing Desk
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="who-img-frame">
+            <img src="images/showcase-1.webp" alt="Global Smart Distribution Center" loading="lazy">
+            <div class="who-corner-badge">
+              <i class="fas fa-shield-check text-warning"></i>
+              <span>Enterprise SLA 99.9%</span>
+            </div>
+            <div class="who-floating-pill">
+              <div class="live-pulse-dot"></div>
+              <span>Live Global Sourcing Node Active &bull; Tier 1 Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION 1: THE STACKLY B2B ENTERPRISE ECOSYSTEM (DARK CYBER-GLASSMORPHIC STYLE) -->
+  <section class="ecosystem-section position-relative">
+    <div class="ecosystem-glow"></div>
+    <div class="container position-relative" style="z-index: 2;">
+      
+      <!-- Section Header -->
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 pulse-orange-glow">
+          <i class="fas fa-layer-group me-1"></i> B2B Infrastructure Engine
+        </span>
+        <h2 class="display-5 fw-extrabold text-white mb-3">The Stackly Wholesale Ecosystem</h2>
+        <p class="lead text-light max-w-700 mx-auto" style="max-width: 720px; color: rgba(255,255,255,0.7) !important;">
+          Re-engineering global bulk trade through real-time factory integration, smart escrow protection, and automated freight cargo dispatch.
+        </p>
+      </div>
+
+      <!-- 4 Pillars Tech Grid with High-Quality Cardboard Box Packaging Visuals -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="eco-card overflow-hidden d-flex flex-column">
+            <span class="eco-num">01</span>
+            <div class="card-img-wrapper mb-3 rounded-3 overflow-hidden" style="height: 135px; position: relative;">
+              <img src="images/box-card-1.webp" alt="Bulk Warehouse Cardboard Boxes" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(15,16,22,0.9), transparent 60%);"></div>
+              <div class="eco-icon-badge-overlay" style="position:absolute; bottom:10px; left:10px;">
+                <span class="badge bg-warning text-dark fw-bold"><i class="fas fa-calculator me-1"></i> Tiered Bulk</span>
+              </div>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Dynamic Tiered Pricing</h5>
+            <p class="small mb-3" style="color: rgba(255,255,255,0.65); line-height: 1.6;">
+              Algorithmic bulk pricing matrices automatically adjust unit prices based on order quantity, live factory capacity, and raw material index.
+            </p>
+            <div class="mt-auto pt-2 border-top border-secondary d-flex align-items-center justify-content-between">
+              <span class="small text-muted" style="font-size:0.75rem;"><i class="fas fa-boxes text-warning me-1"></i> Bulk Packaging Pricing</span>
+              <i class="fas fa-arrow-right text-warning small"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="eco-card overflow-hidden d-flex flex-column">
+            <span class="eco-num">02</span>
+            <div class="card-img-wrapper mb-3 rounded-3 overflow-hidden" style="height: 135px; position: relative;">
+              <img src="images/box-card-2.webp" alt="Sealed Escrow Cardboard Package" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(15,16,22,0.9), transparent 60%);"></div>
+              <div class="eco-icon-badge-overlay" style="position:absolute; bottom:10px; left:10px;">
+                <span class="badge bg-success text-white fw-bold"><i class="fas fa-shield-alt me-1"></i> Escrow Sealed</span>
+              </div>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Escrow &amp; Net Credit</h5>
+            <p class="small mb-3" style="color: rgba(255,255,255,0.65); line-height: 1.6;">
+              Integrated Net-30/60 corporate credit lines and smart escrow protection ensure safe capital transfer upon verified cargo arrival.
+            </p>
+            <div class="mt-auto pt-2 border-top border-secondary d-flex align-items-center justify-content-between">
+              <span class="small text-muted" style="font-size:0.75rem;"><i class="fas fa-lock text-success me-1"></i> Protected Box Delivery</span>
+              <i class="fas fa-arrow-right text-success small"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="eco-card overflow-hidden d-flex flex-column">
+            <span class="eco-num">03</span>
+            <div class="eco-icon-badge-overlay" style="position:relative;">
+              <div class="card-img-wrapper mb-3 rounded-3 overflow-hidden" style="height: 135px; position: relative;">
+                <img src="images/box-card-3.webp" alt="Factory Audit Cardboard Cargo Boxes" style="width:100%; height:100%; object-fit:cover; display:block;">
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(15,16,22,0.9), transparent 60%);"></div>
+                <div style="position:absolute; bottom:10px; left:10px;">
+                  <span class="badge bg-primary text-white fw-bold"><i class="fas fa-check-double me-1"></i> Factory Audited</span>
+                </div>
+              </div>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Verified Factory Audit</h5>
+            <p class="small mb-3" style="color: rgba(255,255,255,0.65); line-height: 1.6;">
+              Every supplier undergoes multi-tier physical &amp; legal verification including ISO certification, quality compliance, and production capacity audits.
+            </p>
+            <div class="mt-auto pt-2 border-top border-secondary d-flex align-items-center justify-content-between">
+              <span class="small text-muted" style="font-size:0.75rem;"><i class="fas fa-industry text-primary me-1"></i> Certified Packaging</span>
+              <i class="fas fa-arrow-right text-primary small"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="eco-card overflow-hidden d-flex flex-column">
+            <span class="eco-num">04</span>
+            <div class="card-img-wrapper mb-3 rounded-3 overflow-hidden" style="height: 135px; position: relative;">
+              <img src="images/box-card-4.webp" alt="Automated Cargo Freight Shipping Boxes" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(15,16,22,0.9), transparent 60%);"></div>
+              <div class="eco-icon-badge-overlay" style="position:absolute; bottom:10px; left:10px;">
+                <span class="badge bg-warning text-dark fw-bold"><i class="fas fa-dolly-flatbed me-1"></i> GPS Cargo</span>
+              </div>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Automated Cargo Freight</h5>
+            <p class="small mb-3" style="color: rgba(255,255,255,0.65); line-height: 1.6;">
+              Direct integration with ocean, air, and overland carriers for real-time cargo GPS tracking, bill-of-lading generation, and customs clearance.
+            </p>
+            <div class="mt-auto pt-2 border-top border-secondary d-flex align-items-center justify-content-between">
+              <span class="small text-muted" style="font-size:0.75rem;"><i class="fas fa-shipping-fast text-warning me-1"></i> Live Pallet Tracking</span>
+              <i class="fas fa-arrow-right text-warning small"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetric Interactive Network & Cardboard Cargo Box Media Showcase Row (Integrated Infrastructure) -->
+      <div class="row align-items-center g-5 pt-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="infra-media-frame">
+            <img src="images/cardboard-box-cargo.webp" alt="High Quality Cardboard Box Cargo Logistics" class="infra-main-img img-fluid" loading="lazy">
+            <div class="infra-floating-badge infra-badge-tl">
+              <i class="fas fa-barcode text-warning"></i>
+              <span>RFID &amp; Pallet Sealed Cargo (WebP)</span>
+            </div>
+            <div class="infra-floating-badge infra-badge-br">
+              <i class="fas fa-satellite-dish text-success"></i>
+              <span>100% Escrow &amp; GPS Dispatched</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 infra-badge">
+            <i class="fas fa-network-wired me-1"></i> Integrated Infrastructure
+          </span>
+          <h3 class="display-6 fw-extrabold text-white mb-3">Direct Connection Between Factory Packaging &amp; Global Buyers</h3>
+          <p class="lead mb-4" style="color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.7;">
+            By digitizing custom Request-for-Quote (RFQ) negotiations and securing every bulk corrugated packaging shipment in cryptographic escrow, Stackly Wholesale enables enterprise buyers to source certified products at genuine factory floor pricing.
+          </p>
+
+          <!-- 2 Interactive Packaging Feature Cards -->
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="infra-feature-card">
+              <div class="infra-thumb-box">
+                <img src="images/b2b-shipping-box.webp" alt="B2B Shipping Box" loading="lazy">
+              </div>
+              <div>
+                <h5 class="infra-card-title"><i class="fas fa-boxes-packing text-warning me-1"></i> Barcode &amp; Pallet Sealed Cargo</h5>
+                <div class="infra-card-desc">Heavy-duty corrugated cardboard packaging with tamper-evident digital seals and pallet level RFID tracking.</div>
+              </div>
+            </div>
+
+            <div class="infra-feature-card">
+              <div class="infra-icon-hub">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+              <div>
+                <h5 class="infra-card-title"><i class="fas fa-lock text-warning me-1"></i> Automated Customs &amp; Escrow Vault</h5>
+                <div class="infra-card-desc">Digital customs clearing, multi-currency escrow custody, and instantaneous carrier dispatch across 120+ shipping ports.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="shop.html" class="infra-btn-primary">
+              <i class="fas fa-store"></i>
+              <span>Explore Marketplace</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="signup.html" class="infra-btn-outline">
+              <i class="fas fa-handshake"></i>
+              <span>Become a Supplier</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NEW SECTION 2: GLOBAL SUPPLY CHAIN MILESTONES & LIVE IMPACT METRICS (LIGHT ASYMMETRIC STYLE) -->
+  <section class="milestones-section position-relative">
+    <div class="container">
+      
+      <!-- Section Header -->
+      <div class="row align-items-end mb-5">
+        <div class="col-lg-7" data-aos="fade-right">
+          <span class="text-uppercase fw-extrabold text-primary small mb-2 d-block" style="letter-spacing: 1px;">Our Growth Journey</span>
+          <h2 class="display-6 fw-extrabold text-dark mb-0">Connecting Global Supply Chains with Unmatched Scale</h2>
+        </div>
+        <div class="col-lg-5 text-lg-end mt-3 mt-lg-0" data-aos="fade-left">
+          <p class="text-muted mb-0">Discover key milestones that shaped Stackly Wholesale into a trusted global B2B trading network.</p>
+        </div>
+      </div>
+
+      <!-- 3-Column Milestone Cards -->
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="milestone-card">
+            <span class="milestone-year"><i class="fas fa-flag me-1"></i> Phase 1 &bull; 2023</span>
+            <h4 class="fw-bold text-dark mb-3">Marketplace Foundation</h4>
+            <p class="text-muted small mb-4" style="line-height: 1.7;">
+              Launched with 500 verified manufacturers in electronics and industrial tools, pioneering direct B2B digital procurement.
+            </p>
+            <div class="d-flex align-items-center gap-3 border-top pt-3">
+              <img src="images/showcase-1.webp" alt="Marketplace Foundation" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;">
+              <div>
+                <div class="fw-bold small text-dark">500+ Verified Suppliers</div>
+                <span class="text-muted small">Initial Launch</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="milestone-card">
+            <span class="milestone-year"><i class="fas fa-globe-americas me-1"></i> Phase 2 &bull; 2024</span>
+            <h4 class="fw-bold text-dark mb-3">Global Logistics &amp; Escrow</h4>
+            <p class="text-muted small mb-4" style="line-height: 1.7;">
+              Expanded across 120 countries, integrating escrow protection, multi-currency payouts, and Net-30 credit financing.
+            </p>
+            <div class="d-flex align-items-center gap-3 border-top pt-3">
+              <img src="images/showcase-4.webp" alt="Global Trade Expansion" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;">
+              <div>
+                <div class="fw-bold small text-dark">120+ Countries Active</div>
+                <span class="text-muted small">Global Network</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="milestone-card">
+            <span class="milestone-year"><i class="fas fa-rocket me-1"></i> Phase 3 &bull; 2026</span>
+            <h4 class="fw-bold text-dark mb-3">AI RFQ &amp; Freight Tracking</h4>
+            <p class="text-muted small mb-4" style="line-height: 1.7;">
+              Introduced automated quote matching, dynamic volume discount bidding, and real-time cargo GPS logistics tracking.
+            </p>
+            <div class="d-flex align-items-center gap-3 border-top pt-3">
+              <img src="images/showcase-3.webp" alt="AI Logistics Engine" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;">
+              <div>
+                <div class="fw-bold small text-dark">$1.2B+ Trade Volume</div>
+                <span class="text-muted small">Current Milestone</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Global Impact Metric Banner -->
+      <div class="impact-stat-box" data-aos="zoom-in">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <div class="impact-val">$1.2B+</div>
+            <div class="impact-label"><i class="fas fa-chart-line text-warning me-1"></i> Annual Wholesale Volume</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="impact-val">50,000+</div>
+            <div class="impact-label"><i class="fas fa-users text-warning me-1"></i> Active Corporate Buyers</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="impact-val">15,000+</div>
+            <div class="impact-label"><i class="fas fa-industry text-warning me-1"></i> Verified Manufacturers</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="impact-val">99.4%</div>
+            <div class="impact-label"><i class="fas fa-truck text-warning me-1"></i> On-Time Delivery Rate</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand-title">
+            <a href="index.html" class="brand-logo footer-brand-logo">
+              <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+            </a>
+          </div>
+          <p class="small text-muted mb-3">Stackly Wholesale is a leading enterprise B2B marketplace platform enabling seamless bulk procurement between global manufacturers and business buyers.</p>
+          <div class="social-links">
+            <a href="404.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Marketplace</h6>
+          <ul class="footer-links">
+            <li><a href="404.html">Browse Shop</a></li>
+            <li><a href="404.html">Electronics</a></li>
+            <li><a href="404.html">Fashion &amp; Apparel</a></li>
+            <li><a href="404.html">Industrial Products</a></li>
+            <li><a href="404.html">Quality product</a></li>
+            <li><a href="404.html">Sellar Details</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="blog.html">Wholesale Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-column-title">Newsletter</h6>
+          <p class="small text-muted">Get weekly wholesale deals &amp; market trends straight to your inbox.</p>
+          <div class="newsletter-box">
+            <input type="email" class="newsletter-input" placeholder="Enter business email...">
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="small">&copy; 2026 Stackly Wholesale Inc. All rights reserved.</div>
+        <div class="small d-flex gap-3">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+          <a href="404.html">Supplier Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART DRAWER MODAL -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-bag text-warning me-2"></i> Wholesale Cart</h5>
+      <button class="btn text-white fs-5" onclick="toggleCartDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-items">
+      <!-- Dynamic cart items -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>Estimated Total:</span>
+        <span class="text-primary" id="cart-drawer-total">$0.00</span>
+      </div>
+      <a href="customer-dashboard.html" class="btn btn-primary-orange w-100 py-3 fw-bold">Proceed to Checkout</a>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesale Shop Marketplace | Stackly Wholesale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ── SECTION 2: VERIFIED FACTORY TRUST BENTO-GRID ── */
+    .shop-bento-section {
+      background: #f8f9fa;
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .bento-card {
+      background: #fff;
+      border: 1px solid #e9ecef;
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(232, 117, 42, 0.12);
+      border-color: rgba(232, 117, 42, 0.3);
+    }
+
+    .bento-badge-emerald { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .bento-badge-gold { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .bento-badge-indigo { background: rgba(99,102,241,0.12); color: #6366f1; border: 1px solid rgba(99,102,241,0.3); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INFORMATION BAR -->
+  <div class="top-info-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="top-left">
+        <span class="top-info-item"><i class="fas fa-phone-alt"></i> Call Us: +1 (800) 555-STACK</span>
+        <span class="top-info-item"><i class="fas fa-envelope"></i> Email: wholesale@stackly.com</span>
+      </div>
+      <div class="top-right d-flex gap-3">
+        <a href="customer-dashboard.html" class="top-info-item"><i class="fas fa-user-check"></i> Buyer Portal</a>
+        <a href="seller-dashboard.html" class="top-info-item"><i class="fas fa-store"></i> Seller Portal</a>
+        <a href="#" class="top-info-item" onclick="toggleCartDrawer()"><i class="fas fa-heart"></i> Wishlist (<span id="header-wishlist-count">0</span>)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <!-- Mobile Brand Logo -->
+        <div class="col-auto d-lg-none">
+          <a href="index.html" class="brand-logo mobile-header-logo">
+            <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+          </a>
+        </div>
+
+        <!-- Desktop Search Bar -->
+        <div class="col-lg-7 col-12 d-none d-lg-block">
+          <div class="header-search-container">
+            <select class="category-dropdown-select">
+              <option value="all">All Categories</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion</option>
+              <option value="grocery">Food & Beverage</option>
+              <option value="industrial">Industrial</option>
+            </select>
+            <input type="text" id="shop-search-input" class="search-input-field" placeholder="Search 25,000+ wholesale products & verified suppliers...">
+            <button class="search-submit-btn"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+
+        <!-- Header Actions (Account, Cart, Mobile Menu Button) -->
+        <div class="col-lg-4 col-auto">
+          <div class="header-actions">
+            <a href="login.html" class="action-icon-btn d-none d-sm-flex">
+              <div class="icon-wrapper"><i class="fas fa-user"></i></div>
+              <div class="action-text">
+                <span class="label">Account</span>
+                <span class="val">Login / Join</span>
+              </div>
+            </a>
+            <div class="action-icon-btn" onclick="toggleCartDrawer()" style="cursor: pointer;">
+              <div class="icon-wrapper">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge-count" id="header-cart-count">0</span>
+              </div>
+              <div class="action-text d-none d-sm-flex">
+                <span class="label">Bulk Cart</span>
+                <span class="val">$0.00</span>
+              </div>
+            </div>
+            <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Toggle Mobile Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLACK MAIN NAVIGATION BAR -->
+  <nav class="main-navbar">
+    <div class="container">
+      <div class="nav-container">
+        <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-menu-item"><a href="index.html" class="nav-menu-link">Home</a></li>
+          <li class="nav-menu-item"><a href="about.html" class="nav-menu-link">About</a></li>
+          <li class="nav-menu-item"><a href="shop.html" class="nav-menu-link active">Shop</a></li>
+          <li class="nav-menu-item"><a href="services.html" class="nav-menu-link">Services</a></li>
+          <li class="nav-menu-item"><a href="blog.html" class="nav-menu-link">Blog</a></li>
+          <li class="nav-menu-item"><a href="contact.html" class="nav-menu-link">Contact</a></li>
+        </ul>
+        <div class="auth-nav-btns" id="nav-auth-container">
+          <a href="login.html" class="btn-nav-login">Login</a>
+          <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+      <a href="index.html" class="brand-logo mobile-drawer-logo">
+        <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+      </a>
+      <button class="btn text-white fs-4 p-0" onclick="toggleMobileNav()" aria-label="Close Menu"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="list-unstyled mb-4">
+      <li class="py-2 border-bottom border-secondary"><a href="index.html" class="text-white fw-bold">Home</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="about.html" class="text-white fw-bold">About</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="shop.html" class="text-white fw-bold">Shop Marketplace</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="services.html" class="text-white fw-bold">Services</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="blog.html" class="text-white fw-bold">Wholesale Blog</a></li>
+      <li class="py-2 border-bottom border-secondary"><a href="contact.html" class="text-white fw-bold">Contact Support</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-light">Login</a>
+      <a href="signup.html" class="btn btn-primary-orange">Become a Seller</a>
+    </div>
+  </div>
+
+  <!-- SHOP HERO SECTION -->
+  <section class="py-5 text-white position-relative d-flex align-items-center" style="min-height: 60vh; background: linear-gradient(rgba(17,17,17,0.85), rgba(17,17,17,0.85)), url('images/shop-hero-bg.webp') center/cover;">
+    <div class="container text-center py-5">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3">
+        <i class="fas fa-boxes me-1"></i> B2B Wholesale Catalog
+      </span>
+      <h1 class="display-3 fw-extrabold mb-3">Wholesale Marketplace</h1>
+      <p class="lead text-light fs-4 mx-auto mb-4" style="max-width: 700px;">Direct factory pricing, verified global suppliers, and tiered bulk discounts.</p>
+      <div class="d-flex justify-content-center align-items-center gap-2 small text-warning fw-bold">
+        <a href="index.html" class="text-white text-decoration-underline">Home</a> <i class="fas fa-chevron-right fs-6"></i> <span>Shop Marketplace</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP MAIN CONTAINER WITH SIDEBAR FILTERS -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- SIDEBAR FILTERS -->
+        <div class="col-lg-3">
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom"><i class="fas fa-filter text-warning me-2"></i> Filter Products</h5>
+            
+            <!-- Category Filter -->
+            <div class="mb-4">
+              <label class="fw-bold small text-uppercase text-muted mb-2 d-block">Categories</label>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="all" id="cat-all" checked>
+                <label class="form-check-label small fw-semibold" for="cat-all">All Categories</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="Electronics" id="cat-elec">
+                <label class="form-check-label small" for="cat-elec">Electronics</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="Fashion" id="cat-fash">
+                <label class="form-check-label small" for="cat-fash">Fashion &amp; Apparel</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="Food &amp; Beverage" id="cat-food">
+                <label class="form-check-label small" for="cat-food">Food &amp; Beverage</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="Beauty" id="cat-beauty">
+                <label class="form-check-label small" for="cat-beauty">Beauty &amp; Personal Care</label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input filter-category-check" type="checkbox" value="Industrial Products" id="cat-ind">
+                <label class="form-check-label small" for="cat-ind">Industrial &amp; Packaging</label>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="mb-4">
+              <label class="fw-bold small text-uppercase text-muted mb-2 d-block">Max Wholesale Price: $<span id="price-val-label">1000</span></label>
+              <input type="range" class="form-range" id="price-range-slider" min="10" max="1000" step="10" value="1000">
+            </div>
+
+            <!-- MOQ Filter -->
+            <div class="mb-4">
+              <label class="fw-bold small text-uppercase text-muted mb-2 d-block">Max MOQ Limit</label>
+              <select class="form-select form-select-sm" id="moq-filter-select">
+                <option value="all">Any Minimum Order (MOQ)</option>
+                <option value="10">10 Units or Less</option>
+                <option value="50">50 Units or Less</option>
+                <option value="100">100 Units or Less</option>
+              </select>
+            </div>
+
+            <button class="btn btn-dark w-100 btn-sm fw-bold py-2" onclick="resetFilters()">Reset All Filters</button>
+          </div>
+        </div>
+
+        <!-- PRODUCT GRID & CONTROLS -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded-3 border">
+            <span class="small fw-bold text-muted">Showing <span id="displayed-prod-count" class="text-dark">0</span> Products</span>
+            <div class="d-flex align-items-center gap-3">
+              <span class="small fw-bold text-muted">Sort By:</span>
+              <select class="form-select form-select-sm" id="sort-select" style="width: 180px;">
+                <option value="default">Featured First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-4" id="shop-products-grid">
+            <!-- Dynamic Shop Products -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION 1: INTERACTIVE VOLUME TIER CALCULATOR & BULK DISCOUNT MATRIX (DARK CYBER GLASSMORPHIC) -->
+  <section class="shop-tier-section position-relative">
+    <div class="savings-ambient-orb savings-ambient-orb-1"></div>
+    <div class="savings-ambient-orb savings-ambient-orb-2"></div>
+    <div class="container position-relative" style="z-index: 2;">
+      <div class="row align-items-center g-5">
+        
+        <!-- Left Interactive Calculator -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-3 savings-badge">
+            <i class="fas fa-calculator me-1"></i> Interactive Savings Tool
+          </span>
+          <h2 class="display-5 fw-extrabold text-white mb-3">Instant Volume Tier Savings Engine</h2>
+          <p class="lead mb-4" style="color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.7;">
+            Calculate your custom bulk order savings in real time. Higher order quantities unlock deeper direct manufacturer tier discounts with live RFQ margin estimates.
+          </p>
+
+          <div class="savings-calc-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary">
+              <div class="d-flex align-items-center gap-2">
+                <span class="fw-bold small text-uppercase text-warning"><i class="fas fa-sliders-h me-1"></i> Target Volume</span>
+                <span class="badge bg-dark border border-secondary text-light px-2 py-1 small"><span class="live-pulse-dot"></span> Dynamic RFQ</span>
+              </div>
+              <span class="badge bg-warning text-dark fw-bold px-3 py-1" id="calc-tier-badge">Tier 2 - Bulk Merchant (14% OFF)</span>
+            </div>
+
+            <!-- Tier Preset Pills -->
+            <div class="d-flex gap-2 flex-wrap mb-4">
+              <button type="button" class="tier-preset-pill" onclick="setCalcUnits(10, this)"><i class="fas fa-box small text-warning"></i> 10 MOQ</button>
+              <button type="button" class="tier-preset-pill active" onclick="setCalcUnits(100, this)"><i class="fas fa-boxes-stacked small text-warning"></i> 100 Wholesale</button>
+              <button type="button" class="tier-preset-pill" onclick="setCalcUnits(250, this)"><i class="fas fa-pallet small text-warning"></i> 250 Bulk</button>
+              <button type="button" class="tier-preset-pill" onclick="setCalcUnits(500, this)"><i class="fas fa-truck-moving small text-warning"></i> 500+ Enterprise</button>
+            </div>
+
+            <!-- Slider Control -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center small fw-bold mb-2">
+                <span class="text-light">Selected Order Volume:</span>
+                <span class="text-warning fs-5 fw-extrabold" id="calc-unit-val">100 Units</span>
+              </div>
+              <input type="range" class="savings-range-slider mb-2" id="calc-units-slider" min="10" max="600" step="10" value="100" oninput="updateShopTierCalculator(this.value)">
+            </div>
+
+            <!-- Savings Metrics Boxes (3 interactive cards) -->
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <div class="savings-metric-box text-center">
+                  <div class="savings-metric-title">Unit Sourcing</div>
+                  <div class="savings-metric-val text-white" id="calc-unit-price">$160.00</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="savings-metric-box text-center">
+                  <div class="savings-metric-title">Total Procurement</div>
+                  <div class="savings-metric-val text-warning" id="calc-total-val">$16,000</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="savings-metric-box highlight-saved text-center">
+                  <div class="savings-metric-title text-success">Capital Saved</div>
+                  <div class="savings-metric-val text-success" id="calc-savings-val">$2,500</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="d-flex justify-content-between align-items-center small text-secondary fw-semibold mb-1">
+              <span>Volume Discount Tier Scale</span>
+              <span class="text-warning fw-bold" id="calc-pct-label">14% Discount</span>
+            </div>
+            <div class="savings-progress-track">
+              <div class="savings-progress-fill" id="calc-progress-bar" style="width: 14%;"></div>
+            </div>
+
+            <div class="text-center mt-3">
+              <a href="#shop-products-grid" class="savings-cta-btn w-100 justify-content-center">
+                <i class="fas fa-bolt"></i>
+                <span>Apply Instant Tier Discounts</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Showcase Frame with WebP Image -->
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="savings-media-frame">
+            <img src="images/shop-tier-deals.webp" alt="Wholesale Bulk Tier Deals" class="img-fluid w-100" loading="lazy">
+            <div class="savings-floating-badge savings-badge-tl">
+              <i class="fas fa-boxes text-warning"></i>
+              <span>Tier 4 Factory Direct Verified (WebP)</span>
+            </div>
+            <div class="savings-floating-badge savings-badge-br">
+              <i class="fas fa-percentage text-success"></i>
+              <span>Save Up To 35% On Factory Direct</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION 2: VERIFIED FACTORY TRUST BENTO-GRID & QUALITY ASSURANCE (LIGHT MODULAR STYLE) -->
+  <section class="shop-bento-section position-relative">
+    <div class="bento-pattern-mesh"></div>
+    <div class="container position-relative" style="z-index: 2;">
+      
+      <!-- Section Header -->
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="trust-badge-pill mb-3">
+          <i class="fas fa-shield-halved me-1"></i> B2B Trust Standard
+        </span>
+        <h2 class="display-5 fw-extrabold text-dark mb-3">Factory Assurance &amp; Buyer Protection</h2>
+        <p class="text-muted max-w-700 mx-auto" style="max-width: 720px; font-size: 1.05rem; line-height: 1.7;">
+          Every verified manufacturer and product batch listed on Stackly Wholesale complies with international quality benchmarks and cryptographic escrow protection.
+        </p>
+      </div>
+
+      <!-- Bento-Grid Layout -->
+      <div class="row g-4 align-items-stretch">
+        
+        <!-- Tile 1: Large Featured Quality Inspection Card -->
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="bento-card-featured">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="bento-pill-emerald">
+                  <i class="fas fa-circle-check"></i> 5-Stage Physical Inspection
+                </span>
+                <span class="badge bg-light text-success border border-success-subtle px-2 py-1 small fw-bold">
+                  <span class="live-pulse-dot" style="background:#10b981;"></span> On-Site Verified
+                </span>
+              </div>
+              <h3 class="fw-extrabold text-dark mb-3">Certified Quality Audit Before Dispatch</h3>
+              <p class="text-muted mb-4" style="line-height: 1.7;">
+                Our certified third-party inspectors verify raw material composition, unit dimensions, serial numbers, and packaging security on the factory floor before cargo containers are sealed.
+              </p>
+            </div>
+            
+            <div class="bento-img-frame">
+              <img src="images/shop-quality-verification.webp" alt="Factory Quality Inspection" loading="lazy">
+              <div class="bento-img-bottom-bar">
+                <span class="small fw-semibold"><i class="fas fa-certificate text-warning me-2"></i> ISO 9001:2026 Audit Protocol</span>
+                <span class="badge bg-success px-3 py-2 fw-bold">100% Pass Rate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile 2: Modular Sub-Grid (3 Cards) -->
+        <div class="col-lg-6 d-flex flex-column justify-content-between gap-3" data-aos="fade-left">
+          
+          <!-- Sub-Tile A: Escrow Guarantee -->
+          <div class="bento-sub-card theme-emerald">
+            <div class="d-flex align-items-start gap-3">
+              <div class="bento-icon-hub">
+                <i class="fas fa-building-columns"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="bento-pill-emerald">
+                    <i class="fas fa-shield-check"></i> Escrow Custody
+                  </span>
+                  <span class="text-success small fw-bold"><i class="fas fa-lock me-1"></i> Zero Risk</span>
+                </div>
+                <h5 class="bento-sub-title mb-2">100% FDIC Escrow Trade Guarantee</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  Your payment remains securely held in escrow until your warehouse inspects and signs off on the delivered cargo bill of lading.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tile B: Direct RFQ Bidding -->
+          <div class="bento-sub-card theme-gold">
+            <div class="d-flex align-items-start gap-3">
+              <div class="bento-icon-hub">
+                <i class="fas fa-file-contract"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="bento-pill-gold">
+                    <i class="fas fa-bolt"></i> Custom RFQs
+                  </span>
+                  <span class="text-warning small fw-bold"><i class="fas fa-clock me-1"></i> 4-Hr Response</span>
+                </div>
+                <h5 class="bento-sub-title mb-2">Direct Engineer RFQ Bidding</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  Submit custom CAD designs, material specifications, or OEM branding guidelines directly to factory engineering teams.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tile C: Tariff & Freight Clearance -->
+          <div class="bento-sub-card theme-indigo">
+            <div class="d-flex align-items-start gap-3">
+              <div class="bento-icon-hub">
+                <i class="fas fa-passport"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="bento-pill-indigo">
+                    <i class="fas fa-globe"></i> Customs &amp; Tariffs
+                  </span>
+                  <span class="text-primary small fw-bold"><i class="fas fa-ship me-1"></i> 120+ Ports</span>
+                </div>
+                <h5 class="bento-sub-title mb-2">Automated Duty &amp; HS Code Classification</h5>
+                <p class="text-muted small mb-0" style="line-height: 1.6;">
+                  Automated tariff calculator computes import taxes, customs clearance paperwork, and global freight bills in one consolidated invoice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand-title">
+            <a href="index.html" class="brand-logo footer-brand-logo">
+              <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+            </a>
+          </div>
+          <p class="small text-muted mb-3">Stackly Wholesale is a leading enterprise B2B marketplace platform enabling seamless bulk procurement between global manufacturers and business buyers.</p>
+          <div class="social-links">
+            <a href="404.html" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" class="social-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Marketplace</h6>
+          <ul class="footer-links">
+            <li><a href="404.html">Browse Shop</a></li>
+            <li><a href="404.html">Electronics</a></li>
+            <li><a href="404.html">Fashion &amp; Apparel</a></li>
+            <li><a href="404.html">Industrial Products</a></li>
+            <li><a href="404.html">Quality product</a></li>
+            <li><a href="404.html">Sellar Details</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-6">
+          <h6 class="footer-column-title">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="blog.html">Wholesale Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-column-title">Newsletter</h6>
+          <p class="small text-muted">Get weekly wholesale deals &amp; market trends straight to your inbox.</p>
+          <div class="newsletter-box">
+            <input type="email" class="newsletter-input" placeholder="Enter business email...">
+            <button class="newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="small">&copy; 2026 Stackly Wholesale Inc. All rights reserved.</div>
+        <div class="small d-flex gap-3">
+          <a href="404.html">Privacy Policy</a>
+          <a href="404.html">Terms of Service</a>
+          <a href="404.html">Supplier Agreement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART DRAWER MODAL -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-bag text-warning me-2"></i> Wholesale Cart</h5>
+      <button class="btn text-white fs-5" onclick="toggleCartDrawer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cart-drawer-items">
+      <!-- Dynamic cart items -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+        <span>Estimated Total:</span>
+        <span class="text-primary" id="cart-drawer-total">$0.00</span>
+      </div>
+      <a href="customer-dashboard.html" class="btn btn-primary-orange w-100 py-3 fw-bold">Proceed to Checkout</a>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    function renderShopProducts() {
+      const container = document.getElementById('shop-products-grid');
+      const countEl = document.getElementById('displayed-prod-count');
+      if (!container || typeof productsData === 'undefined') return;
+
+      const searchInput = (document.getElementById('shop-search-input')?.value || '').toLowerCase().trim();
+      const maxPrice = parseFloat(document.getElementById('price-range-slider')?.value || 1000);
+      const moqVal = document.getElementById('moq-filter-select')?.value || 'all';
+      const sortVal = document.getElementById('sort-select')?.value || 'default';
+
+      const selectedCats = Array.from(document.querySelectorAll('.filter-category-check:checked')).map(c => c.value);
+
+      let filtered = productsData.filter(prod => {
+        if (searchInput) {
+          const matchName = prod.name.toLowerCase().includes(searchInput);
+          const matchCat = prod.category.toLowerCase().includes(searchInput);
+          const matchSup = prod.supplier.toLowerCase().includes(searchInput);
+          if (!matchName && !matchCat && !matchSup) return false;
+        }
+
+        if (!selectedCats.includes('all') && selectedCats.length > 0) {
+          if (!selectedCats.includes(prod.category)) return false;
+        }
+
+        if (prod.price > maxPrice) return false;
+
+        if (moqVal !== 'all') {
+          const maxMoq = parseInt(moqVal, 10);
+          if (prod.moq > maxMoq) return false;
+        }
+
+        return true;
+      });
+
+      if (sortVal === 'price-low') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-high') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <div class="p-5 bg-light rounded-4 border">
+              <i class="fas fa-box-open fs-1 text-muted mb-3"></i>
+              <h4 class="fw-bold">No Products Found</h4>
+              <p class="text-muted small">Try adjusting your category checkboxes, price range, or search keywords.</p>
+              <button class="btn btn-dark fw-bold btn-sm mt-2" onclick="resetFilters()">Reset All Filters</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(prod => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border shadow-sm rounded-4 overflow-hidden product-card hover-lift">
+            <div class="position-relative">
+              <img src="${prod.image}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="${prod.name}">
+              <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 fw-bold">${prod.category}</span>
+              ${prod.verified ? '<span class="badge bg-success position-absolute top-0 end-0 m-3"><i class="fas fa-shield-alt me-1"></i> Verified</span>' : ''}
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-muted"><i class="fas fa-globe me-1"></i> ${prod.country}</span>
+                <div class="text-warning small"><i class="fas fa-star"></i> <strong>${prod.rating}</strong> (${prod.reviewsCount})</div>
+              </div>
+              <h6 class="fw-bold mb-2 text-dark text-truncate" title="${prod.name}">${prod.name}</h6>
+              <p class="small text-muted mb-3 text-truncate-2" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px;">${prod.description}</p>
+              
+              <div class="mt-auto pt-3 border-top">
+                <div class="d-flex justify-content-between align-items-baseline mb-2">
+                  <div>
+                    <span class="fs-4 fw-extrabold text-primary">$${prod.price.toFixed(2)}</span>
+                    <span class="small text-muted">/ unit</span>
+                  </div>
+                  <span class="badge bg-light text-dark border small fw-bold">MOQ: ${prod.moq}</span>
+                </div>
+                <div class="small text-muted mb-3"><i class="fas fa-building me-1"></i> ${prod.supplier}</div>
+                
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-dark btn-sm flex-grow-1 fw-bold" onclick="openQuickViewModal('${prod.id}')">
+                    <i class="fas fa-eye me-1"></i> View
+                  </button>
+                  <button class="btn btn-primary-orange btn-sm flex-grow-1 fw-bold" onclick="addToCart('${prod.id}')">
+                    <i class="fas fa-shopping-cart me-1"></i> Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('.filter-category-check').forEach(chk => chk.checked = false);
+      const allChk = document.getElementById('cat-all');
+      if (allChk) allChk.checked = true;
+
+      const slider = document.getElementById('price-range-slider');
+      if (slider) slider.value = 1000;
+      const label = document.getElementById('price-val-label');
+      if (label) label.textContent = '1000';
+
+      const moqSelect = document.getElementById('moq-filter-select');
+      if (moqSelect) moqSelect.value = 'all';
+
+      const sortSelect = document.getElementById('sort-select');
+      if (sortSelect) sortSelect.value = 'default';
+
+      const searchInput = document.getElementById('shop-search-input');
+      if (searchInput) searchInput.value = '';
+
+      renderShopProducts();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderShopProducts();
+
+      const priceSlider = document.getElementById('price-range-slider');
+      if (priceSlider) {
+        priceSlider.addEventListener('input', (e) => {
+          document.getElementById('price-val-label').textContent = e.target.value;
+          renderShopProducts();
+        });
+      }
+
+      document.querySelectorAll('.filter-category-check').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          if (e.target.value === 'all' && e.target.checked) {
+            document.querySelectorAll('.filter-category-check').forEach(c => {
+              if (c !== e.target) c.checked = false;
+            });
+          } else if (e.target.checked) {
+            const allChk = document.getElementById('cat-all');
+            if (allChk) allChk.checked = false;
+          }
+          renderShopProducts();
+        });
+      });
+
+      document.getElementById('moq-filter-select')?.addEventListener('change', renderShopProducts);
+      document.getElementById('sort-select')?.addEventListener('change', renderShopProducts);
+      
+      const searchInp = document.getElementById('shop-search-input');
+      if (searchInp) {
+        searchInp.addEventListener('input', renderShopProducts);
+      }
+
+      updateShopTierCalculator(100);
+    });
+
+    function setCalcUnits(val, btn) {
+      document.querySelectorAll('.tier-preset-pill').forEach(function(b){ b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      var slider = document.getElementById('calc-units-slider');
+      if (slider) slider.value = val;
+      updateShopTierCalculator(val);
+    }
+
+    function updateShopTierCalculator(units) {
+      units = parseInt(units) || 10;
+      var basePrice = 185;
+      var discountPerUnit = 0;
+      var tierName = "Tier 1 - Standard Wholesale (0% OFF)";
+      var discountPct = 0;
+      
+      if (units >= 500) {
+        discountPerUnit = 65;
+        discountPct = 35;
+        tierName = "Tier 4 - Enterprise Bulk (35% OFF)";
+      } else if (units >= 200) {
+        discountPerUnit = 45;
+        discountPct = 24;
+        tierName = "Tier 3 - Volume Distributor (24% OFF)";
+      } else if (units >= 50) {
+        discountPerUnit = 25;
+        discountPct = 14;
+        tierName = "Tier 2 - Bulk Merchant (14% OFF)";
+      } else {
+        discountPerUnit = 0;
+        discountPct = 0;
+        tierName = "Tier 1 - Standard Wholesale (0% OFF)";
+      }
+
+      var finalUnitPrice = basePrice - discountPerUnit;
+      var totalAmount = finalUnitPrice * units;
+      var totalSavings = discountPerUnit * units;
+
+      var unitValEl = document.getElementById('calc-unit-val');
+      var unitPriceEl = document.getElementById('calc-unit-price');
+      var tierBadgeEl = document.getElementById('calc-tier-badge');
+      var totalValEl = document.getElementById('calc-total-val');
+      var savingsValEl = document.getElementById('calc-savings-val');
+      var pctLabelEl = document.getElementById('calc-pct-label');
+      var progressBarEl = document.getElementById('calc-progress-bar');
+
+      if (unitValEl) unitValEl.textContent = units.toLocaleString() + " Units";
+      
+      if (unitPriceEl) {
+        unitPriceEl.textContent = "$" + finalUnitPrice.toFixed(2);
+        popAnimation(unitPriceEl);
+      }
+      if (tierBadgeEl) tierBadgeEl.textContent = tierName;
+      
+      if (totalValEl) {
+        totalValEl.textContent = "$" + totalAmount.toLocaleString();
+        popAnimation(totalValEl);
+      }
+      if (savingsValEl) {
+        savingsValEl.textContent = "$" + totalSavings.toLocaleString();
+        popAnimation(savingsValEl);
+      }
+      if (pctLabelEl) {
+        pctLabelEl.textContent = discountPct + "% Tier Savings";
+      }
+      if (progressBarEl) {
+        var percentWidth = Math.max(discountPct, 5);
+        progressBarEl.style.width = percentWidth + "%";
+      }
+    }
+
+    function popAnimation(el) {
+      el.classList.remove('value-pop');
+      void el.offsetWidth;
+      el.classList.add('value-pop');
+    }
+  </script>
+</body>
+</html>

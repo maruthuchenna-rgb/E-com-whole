@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Procurement Portal | Stackly Wholesale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .dashboard-panel { display:none; opacity:0; transform:translateY(20px); }
+    .dashboard-panel.panel-active { display:block; animation:panelFadeIn 0.35s cubic-bezier(.4,0,.2,1) forwards; }
+    @keyframes panelFadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+    .sidebar-link { position:relative; overflow:hidden; }
+    .sidebar-link::after { content:''; position:absolute; left:0; top:0; width:3px; height:100%; background:var(--primary-orange); transform:scaleY(0); transition:transform 0.25s ease; border-radius:0 3px 3px 0; }
+    .sidebar-link.active::after,.sidebar-link:hover::after { transform:scaleY(1); }
+
+    /* Role Badge */
+    .role-badge-buyer { background: rgba(32,201,151,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 50px; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Wishlist Cards */
+    .wishlist-card { background:#fff; border:1px solid #f0f0f0; border-radius:14px; overflow:hidden; transition:box-shadow 0.2s,transform 0.2s; height: 100%; display: flex; flex-direction: column; }
+    .wishlist-card:hover { box-shadow:0 8px 28px rgba(232,117,42,.13); transform:translateY(-3px); }
+    .wishlist-card .wc-badge { background:linear-gradient(135deg,#fff3ea,#fde3cb); padding:1.5rem; text-align:center; font-size:2.5rem; }
+    .wishlist-card .wc-body { padding:1.25rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .wishlist-card .wc-name { font-weight:700; font-size:.95rem; margin-bottom:3px; }
+    .wishlist-card .wc-price { color:#E8752A; font-weight:800; font-size: 1.05rem; }
+
+    /* Supplier Card */
+    .supplier-card { background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:1.25rem; transition:all 0.2s; }
+    .supplier-card:hover { border-color:#E8752A; box-shadow:0 6px 20px rgba(232,117,42,0.1); }
+
+    /* Track Order Timeline */
+    .track-order-card { background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:1.25rem; margin-bottom:0.85rem; cursor:pointer; transition:box-shadow 0.2s,border-color 0.2s; }
+    .track-order-card:hover,.track-order-card.selected { border-color:#E8752A; box-shadow:0 4px 18px rgba(232,117,42,.15); }
+    .track-order-card.selected { border-width:2px; background: #fffcf9; }
+
+    /* Settings */
+    .settings-section { background:#fff; border:1px solid #f0f0f0; border-radius:14px; padding:1.75rem; margin-bottom:1.25rem; }
+    .settings-section h6 { font-weight:700; color:#111; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:2px solid #fff3ea; }
+  </style>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <div class="dashboard-sidebar-overlay" id="dashboard-sidebar-overlay" onclick="toggleDashboardSidebar()"></div>
+    <!-- BUYER SIDEBAR -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <div class="sidebar-header d-flex justify-content-between align-items-center">
+         <a href="index.html" class="brand-logo nav-brand-logo">
+          <img src="stackly_.webp" alt="Stackly Wholesale Logo">
+        </a>
+        <button class="btn text-white d-lg-none p-1" onclick="toggleDashboardSidebar()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="px-3 py-2 mb-2">
+        <div class="role-badge-buyer">
+          <i class="fas fa-user-check"></i> Buyer Procurement
+        </div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="#" class="sidebar-link active" data-panel="panel-home"><i class="fas fa-th-large"></i> Buyer Dashboard</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-orders"><i class="fas fa-box-open"></i> My Orders</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-track"><i class="fas fa-truck-loading"></i> Track Shipments</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-rfq"><i class="fas fa-file-contract"></i> RFQ &amp; Volume Quotes</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-wishlist"><i class="fas fa-heart"></i> Saved &amp; Suppliers</a></li>
+        <li class="sidebar-item"><a href="#" class="sidebar-link" data-panel="panel-settings"><i class="fas fa-cog"></i> Account &amp; Billing</a></li>
+      </ul>
+      <div class="p-3 mt-auto d-flex flex-column gap-2">
+        <a href="404.html" class="btn btn-outline-warning w-100 btn-sm"><i class="fas fa-store me-2"></i> Switch to Seller Portal</a>
+        <button class="btn btn-outline-light w-100 btn-sm" onclick="authState.logout()"><i class="fas fa-sign-out-alt me-2"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="dashboard-main-content">
+      <header class="dashboard-topbar">
+        <div class="topbar-title-group d-flex align-items-center gap-2 me-2">
+          <button class="dashboard-mobile-toggle" onclick="toggleDashboardSidebar()"><i class="fas fa-bars"></i></button>
+          <div style="min-width: 0;">
+            <h5 class="fw-bold mb-0 text-truncate" id="panel-title">Customer Procurement Portal</h5>
+            <span class="text-muted small d-none d-md-inline">Manage your corporate purchases, bulk orders, and tracking</span>
+          </div>
+        </div>
+        <div class="topbar-actions-group d-flex align-items-center gap-2">
+          <a href="404.html" class="btn btn-sm btn-outline-secondary d-none d-lg-inline-block" style="border-radius:8px;font-weight:600;"><i class="fas fa-store me-1"></i> Seller Portal</a>
+          <a href="404.html" class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;"><i class="fas fa-shopping-bag me-1"></i> Browse Marketplace</a>
+          <div class="d-flex align-items-center gap-2 border-start ps-2">
+            <div class="nav-avatar" style="background:#20c997;" id="customer-avatar-letter">C</div>
+            <div class="d-none d-xl-block">
+              <div class="fw-bold small" id="customer-display-name">Alexander Wright</div>
+              <div class="text-muted small" style="font-size:0.75rem;" id="customer-display-email">user@domain.com</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+
+        <!-- PANEL 1: DASHBOARD HOME -->
+        <div class="dashboard-panel panel-active" id="panel-home">
+          <!-- Buyer Key Metrics -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Total Spend (2026)</div>
+                  <div class="stat-val">$38,420</div>
+                  <span class="badge bg-success-subtle text-success small mt-1"><i class="fas fa-shield-alt me-1"></i> Verified Budget</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(232,117,42,0.12);color:#E8752A;"><i class="fas fa-wallet"></i></div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Active Orders</div>
+                  <div class="stat-val">3</div>
+                  <span class="badge bg-info-subtle text-info small mt-1"><i class="fas fa-truck me-1"></i> In Delivery</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(13,110,253,0.12);color:#0d6efd;"><i class="fas fa-shipping-fast"></i></div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Open RFQ Quotes</div>
+                  <div class="stat-val">2</div>
+                  <span class="badge bg-warning-subtle text-warning small mt-1"><i class="fas fa-clock me-1"></i> Pending Supplier</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(255,193,7,0.12);color:#ffc107;"><i class="fas fa-file-invoice"></i></div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div>
+                  <div class="stat-label">Saved Wishlist</div>
+                  <div class="stat-val">4</div>
+                  <span class="badge bg-danger-subtle text-danger small mt-1"><i class="fas fa-heart me-1"></i> Ready for Restock</span>
+                </div>
+                <div class="stat-icon" style="background:rgba(220,53,69,0.12);color:#dc3545;"><i class="fas fa-heart"></i></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Shipment Tracker Banner -->
+          <div class="p-4 bg-white rounded-3 border shadow-sm mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="fas fa-truck text-warning me-2"></i>Active Shipment Tracker</h5>
+                <span class="small text-muted">Order <strong>#STK-88421</strong> &bull; Industrial Wireless Routers (50 Units) &bull; Carrier: <strong>FedEx Freight (#FX-99201)</strong></span>
+              </div>
+              <span class="badge bg-warning text-dark px-3 py-2 fw-bold"><i class="fas fa-circle-notch fa-spin me-1"></i> In Transit (ETA: 2 Days)</span>
+            </div>
+            <div class="timeline-tracker">
+              <div class="timeline-progress-bar" style="width:75%;"></div>
+              <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Order Placed</div></div>
+              <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Processing</div></div>
+              <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Packed</div></div>
+              <div class="timeline-step completed"><div class="step-node"><i class="fas fa-truck"></i></div><div class="step-label">Shipped</div></div>
+              <div class="timeline-step"><div class="step-node"><i class="fas fa-home"></i></div><div class="step-label">Delivered</div></div>
+            </div>
+          </div>
+
+          <!-- Recent Purchase History -->
+          <div class="p-4 bg-white rounded-3 border shadow-sm mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="fas fa-history me-2" style="color:#E8752A"></i>Recent Purchase History</h5>
+              <a href="404.html" class="btn btn-sm btn-outline-dark" >View All Purchases</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Supplier / Manufacturer</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">#STK-88421</td>
+                    <td><i class="fas fa-building text-muted me-1"></i> TechNova Global</td>
+                    <td>Industrial Wireless Routers</td>
+                    <td>50 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$9,250.00</td>
+                    <td>Aug 15, 2026</td>
+                    <td><span class="badge bg-warning text-dark">Shipped</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'" title="Track Shipment"><i class="fas fa-map-marker-alt text-primary"></i> Track</button>
+                        <button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-redo"></i> Reorder</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-88300</td>
+                    <td><i class="fas fa-building text-muted me-1"></i> Luxe Beauty Co.</td>
+                    <td>Botanical Facial Serum</td>
+                    <td>200 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$2,500.00</td>
+                    <td>Aug 10, 2026</td>
+                    <td><span class="badge bg-warning text-dark">Processing</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-sm btn-light" onclick="window.location.href='404.html'"><i class="fas fa-eye"></i> Details</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-87210</td>
+                    <td><i class="fas fa-building text-muted me-1"></i> Mediterranean Agro</td>
+                    <td>Cold-Pressed Olive Oil</td>
+                    <td>100 Tins</td>
+                    <td class="fw-bold" style="color:#E8752A">$3,200.00</td>
+                    <td>Jul 28, 2026</td>
+                    <td><span class="badge bg-success">Delivered</span></td>
+                    <td>
+                      <div class="d-flex gap-1">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="window.location.href='404.html'"><i class="fas fa-file-pdf text-danger me-1"></i> Invoice</button>
+                        <button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-redo"></i> Reorder</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Reorder Shortcuts -->
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <h5 class="fw-bold mb-3"><i class="fas fa-bolt text-warning me-2"></i>Quick Restock Shortcuts</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 d-flex align-items-center justify-content-between bg-light">
+                  <div>
+                    <div class="fw-bold small">Industrial Routers</div>
+                    <div class="text-muted small">50 Units &bull; $9,250</div>
+                  </div>
+                  <button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'"><i class="fas fa-cart-plus me-1"></i> Restock</button>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 d-flex align-items-center justify-content-between bg-light">
+                  <div>
+                    <div class="fw-bold small">Botanical Serum</div>
+                    <div class="text-muted small">200 Units &bull; $2,500</div>
+                  </div>
+                  <button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'"><i class="fas fa-cart-plus me-1"></i> Restock</button>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 d-flex align-items-center justify-content-between bg-light">
+                  <div>
+                    <div class="fw-bold small">Olive Oil (5L)</div>
+                    <div class="text-muted small">100 Tins &bull; $3,200</div>
+                  </div>
+                  <button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'"><i class="fas fa-cart-plus me-1"></i> Restock</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MY ORDERS -->
+        <div class="dashboard-panel" id="panel-orders">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">My Purchase Orders</h5>
+              <span class="text-muted small">Complete record of your corporate wholesale orders &amp; invoices</span>
+            </div>
+            <button class="btn btn-sm btn-outline-dark" onclick="window.location.href='404.html'"><i class="fas fa-file-csv me-1 text-success"></i> Export Order History</button>
+          </div>
+          <div class="d-flex gap-2 mb-4 flex-wrap">
+            <button class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:50px;">All Purchases (5)</button>
+            <button class="btn btn-sm btn-outline-secondary" style="border-radius:50px;">Active (3)</button>
+            <button class="btn btn-sm btn-outline-secondary" style="border-radius:50px;">Delivered (2)</button>
+          </div>
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Order Ref</th>
+                    <th>Supplier</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="fw-bold">#STK-88421</td>
+                    <td>TechNova Global</td>
+                    <td>Industrial Wireless Routers</td>
+                    <td>50 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$9,250.00</td>
+                    <td>Aug 15, 2026</td>
+                    <td><span class="badge bg-warning text-dark">In Transit</span></td>
+                    <td><button class="btn btn-sm btn-light text-primary" onclick="switchPanel('panel-track')"><i class="fas fa-map-marker-alt me-1"></i> Track</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-88300</td>
+                    <td>Luxe Beauty Co.</td>
+                    <td>Botanical Facial Serum</td>
+                    <td>200 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$2,500.00</td>
+                    <td>Aug 10, 2026</td>
+                    <td><span class="badge bg-info text-dark">Processing</span></td>
+                    <td><button class="btn btn-sm btn-light" onclick="switchPanel('panel-track')"><i class="fas fa-eye me-1"></i> View</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-87900</td>
+                    <td>Apex Industrial</td>
+                    <td>Precision Drill Set Pro</td>
+                    <td>30 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$6,600.00</td>
+                    <td>Aug 05, 2026</td>
+                    <td><span class="badge bg-info text-dark">Processing</span></td>
+                    <td><button class="btn btn-sm btn-light" onclick="switchPanel('panel-track')"><i class="fas fa-eye me-1"></i> View</button>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-87210</td>
+                    <td>Mediterranean Agro</td>
+                    <td>Cold-Pressed Olive Oil (5L)</td>
+                    <td>100 Tins</td>
+                    <td class="fw-bold" style="color:#E8752A">$3,200.00</td>
+                    <td>Jul 28, 2026</td>
+                    <td><span class="badge bg-success">Delivered</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="alert('Reordered!')"><i class="fas fa-redo me-1"></i> Reorder</button></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold">#STK-86900</td>
+                    <td>Metropolis Furniture</td>
+                    <td>Ergonomic Executive Chair</td>
+                    <td>40 Units</td>
+                    <td class="fw-bold" style="color:#E8752A">$2,980.00</td>
+                    <td>Jul 14, 2026</td>
+                    <td><span class="badge bg-success">Delivered</span></td>
+                    <td><button class="btn btn-sm btn-outline-dark" onclick="alert('Reordered!')"><i class="fas fa-redo me-1"></i> Reorder</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: TRACK SHIPMENTS -->
+        <div class="dashboard-panel" id="panel-track">
+          <div class="mb-4">
+            <h5 class="fw-bold mb-1">Live Shipment Tracking</h5>
+            <span class="text-muted small">Real-time GPS &amp; logistics tracking for your inbound orders</span>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="track-order-card selected" onclick="selectTrackOrder(this,'STK-88421','Industrial Wireless Routers','50 Units','In Transit','Chicago, IL -> New York, NY')">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-bold small">#STK-88421</div>
+                    <div class="text-muted" style="font-size:.75rem;">Industrial Wireless Routers &bull; 50 Units</div>
+                  </div>
+                  <span class="badge bg-warning text-dark">In Transit</span>
+                </div>
+                <div class="text-muted small mt-2"><i class="fas fa-map-pin me-1" style="color:#E8752A"></i>Chicago, IL &rarr; New York, NY</div>
+              </div>
+
+              <div class="track-order-card" onclick="selectTrackOrder(this,'STK-88300','Botanical Facial Serum','200 Units','Processing','Los Angeles, CA Warehouse')">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-bold small">#STK-88300</div>
+                    <div class="text-muted" style="font-size:.75rem;">Botanical Facial Serum &bull; 200 Units</div>
+                  </div>
+                  <span class="badge bg-info text-dark">Processing</span>
+                </div>
+                <div class="text-muted small mt-2"><i class="fas fa-map-pin me-1" style="color:#E8752A"></i>Los Angeles, CA</div>
+              </div>
+
+              <div class="track-order-card" onclick="selectTrackOrder(this,'STK-87900','Precision Drill Set Pro','30 Units','Processing','Detroit, MI Assembly Hub')">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-bold small">#STK-87900</div>
+                    <div class="text-muted" style="font-size:.75rem;">Precision Drill Set Pro &bull; 30 Units</div>
+                  </div>
+                  <span class="badge bg-info text-dark">Processing</span>
+                </div>
+                <div class="text-muted small mt-2"><i class="fas fa-map-pin me-1" style="color:#E8752A"></i>Detroit, MI</div>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="p-4 bg-white rounded-3 border shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h6 class="fw-bold mb-1" id="track-title">Tracking #STK-88421</h6>
+                    <span class="text-muted small" id="track-sub">Industrial Wireless Routers &bull; 50 Units</span>
+                  </div>
+                  <span class="badge bg-warning text-dark px-3 py-2 fw-bold" id="track-status-badge">In Transit &bull; ETA 2 Days</span>
+                </div>
+
+                <div class="timeline-tracker mb-4">
+                  <div class="timeline-progress-bar" style="width:75%;"></div>
+                  <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Order Placed</div></div>
+                  <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Confirmed</div></div>
+                  <div class="timeline-step completed"><div class="step-node"><i class="fas fa-check"></i></div><div class="step-label">Packed</div></div>
+                  <div class="timeline-step completed"><div class="step-node"><i class="fas fa-truck"></i></div><div class="step-label">Shipped</div></div>
+                  <div class="timeline-step"><div class="step-node"><i class="fas fa-home"></i></div><div class="step-label">Delivered</div></div>
+                </div>
+
+                <div class="border rounded-3 p-3 bg-light">
+                  <div class="fw-bold small mb-2"><i class="fas fa-history me-2" style="color:#E8752A"></i>Shipment Logistics Log</div>
+                  <div class="d-flex flex-column gap-2" id="track-log-list">
+                    <div class="d-flex gap-3 align-items-start"><span class="text-muted small" style="min-width:110px;">Aug 18, 08:23 AM</span><span class="small">Package in transit — Chicago sorting hub (FedEx Freight #FX-99201)</span></div>
+                    <div class="d-flex gap-3 align-items-start"><span class="text-muted small" style="min-width:110px;">Aug 17, 11:00 PM</span><span class="small">Departed seller warehouse — Dispatched</span></div>
+                    <div class="d-flex gap-3 align-items-start"><span class="text-muted small" style="min-width:110px;">Aug 17, 03:40 PM</span><span class="small">Packed and labelled — ready for pickup</span></div>
+                    <div class="d-flex gap-3 align-items-start"><span class="text-muted small" style="min-width:110px;">Aug 15, 10:00 AM</span><span class="small">Order confirmed and corporate payment verified</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: RFQ & VOLUME QUOTE          <div class="dashboard-panel" id="panel-rfq">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Request for Quote (RFQ) Manager</h5>
+              <span class="text-muted small">Submit custom volume discount requests directly to manufacturers</span>
+            </div>
+            <button class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;" onclick="window.location.href='404.html'"><i class="fas fa-plus me-1"></i> Submit New RFQ</button>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-md-3">
+              <div class="p-3 bg-white rounded-3 border text-center">
+                <div class="text-muted small fw-semibold">Total RFQs Sent</div>
+                <div class="fs-3 fw-bold text-dark">5</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-3 bg-white rounded-3 border text-center">
+                <div class="text-muted small fw-semibold">Approved Proposals</div>
+                <div class="fs-3 fw-bold text-success">2</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-3 bg-white rounded-3 border text-center">
+                <div class="text-muted small fw-semibold">Under Supplier Review</div>
+                <div class="fs-3 fw-bold text-warning">2</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="p-3 bg-white rounded-3 border text-center">
+                <div class="text-muted small fw-semibold">Estimated Savings</div>
+                <div class="fs-3 fw-bold" style="color:#E8752A;">$4,850</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-white rounded-3 border shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>RFQ Ref</th>
+                    <th>Product Requested</th>
+                    <th>Supplier</th>
+                    <th>Target Qty</th>
+                    <th>Offer Price</th>
+                    <th>Status / Offer</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9901</span></td>
+                    <td>Industrial Wireless Router X900</td>
+                    <td>TechNova Global</td>
+                    <td>500 Units</td>
+                    <td>$160 / unit</td>
+                    <td><span class="badge bg-success-subtle text-success border border-success"><i class="fas fa-check-circle me-1"></i> Quote Approved ($165/unit)</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Accept &amp; Order</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9884</span></td>
+                    <td>Botanical Facial Serum (100ml)</td>
+                    <td>Luxe Beauty Co.</td>
+                    <td>1,000 Units</td>
+                    <td>$9.50 / unit</td>
+                    <td><span class="badge bg-warning-subtle text-warning border border-warning"><i class="fas fa-clock me-1"></i> In Review</span></td>
+                    <td><button class="btn btn-sm btn-light" onclick="window.location.href='404.html'">View Status</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="fw-bold">#RFQ-9820</span></td>
+                    <td>Cold-Pressed Organic Olive Oil</td>
+                    <td>Mediterranean Agro</td>
+                    <td>300 Tins</td>
+                    <td>$30.00 / unit</td>
+                    <td><span class="badge bg-success-subtle text-success border border-success"><i class="fas fa-check-circle me-1"></i> Quote Approved ($31.50/unit)</span></td>
+                    <td><button class="btn btn-sm" style="background:#E8752A;color:#fff;" onclick="window.location.href='404.html'">Accept &amp; Order</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: SAVED WISHLIST & SUPPLIERS -->
+        <div class="dashboard-panel" id="panel-wishlist">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h5 class="fw-bold mb-1">Saved Wishlist &amp; Verified Suppliers</h5>
+              <span class="text-muted small">Bookmark items for bulk reordering and manage preferred vendors</span>
+            </div>
+            <a href="404.html" class="btn btn-sm" style="background:#E8752A;color:#fff;border-radius:8px;font-weight:600;"><i class="fas fa-plus me-1"></i> Browse Marketplace</a>
+          </div>
+
+          <h6 class="fw-bold mb-3"><i class="fas fa-heart text-danger me-2"></i>Saved Products</h6>
+          <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3">
+              <div class="wishlist-card">
+                <div class="wc-badge p-0 overflow-hidden" style="height:160px; background:none;">
+                  <img src="images/prod-router.webp" alt="Industrial Wireless Router X900" style="width:100%; height:100%; object-fit:cover; display:block;">
+                </div>
+                <div class="wc-body">
+                  <div>
+                    <div class="wc-name">Industrial Wireless Router X900</div>
+                    <div class="text-muted small mb-2">Electronics &bull; MOQ: 10 units</div>
+                    <div class="wc-price mb-2">$185.00 / unit</div>
+                  </div>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm flex-grow-1" style="background:#E8752A;color:#fff;border-radius:8px;font-size:.78rem;" onclick="window.location.href='404.html'">Add to Cart</button>
+                    <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="wishlist-card">
+                <div class="wc-badge p-0 overflow-hidden" style="height:160px; background:none;">
+                  <img src="images/prod-serum.webp" alt="Botanical Facial Serum" style="width:100%; height:100%; object-fit:cover; display:block;">
+                </div>
+                <div class="wc-body">
+                  <div>
+                    <div class="wc-name">Botanical Facial Serum (100ml)</div>
+                    <div class="text-muted small mb-2">Beauty &bull; MOQ: 50 units</div>
+                    <div class="wc-price mb-2">$12.50 / unit</div>
+                  </div>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm flex-grow-1" style="background:#E8752A;color:#fff;border-radius:8px;font-size:.78rem;" onclick="window.location.href='404.html'">Add to Cart</button>
+                    <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="wishlist-card">
+                <div class="wc-badge p-0 overflow-hidden" style="height:160px; background:none;">
+                  <img src="images/prod-olive-oil.webp" alt="Cold-Pressed Organic Olive Oil" style="width:100%; height:100%; object-fit:cover; display:block;">
+                </div>
+                <div class="wc-body">
+                  <div>
+                    <div class="wc-name">Cold-Pressed Organic Olive Oil (5L)</div>
+                    <div class="text-muted small mb-2">Agri &bull; MOQ: 20 units</div>
+                    <div class="wc-price mb-2">$38.00 / unit</div>
+                  </div>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm flex-grow-1" style="background:#E8752A;color:#fff;border-radius:8px;font-size:.78rem;" onclick="window.location.href='404.html'">Add to Cart</button>
+                    <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="wishlist-card">
+                <div class="wc-badge p-0 overflow-hidden" style="height:160px; background:none;">
+                  <img src="images/showcase-1.webp" alt="Ergonomic Executive Chair" style="width:100%; height:100%; object-fit:cover; display:block;">
+                </div>
+                <div class="wc-body">
+                  <div>
+                    <div class="wc-name">Ergonomic Executive Chair</div>
+                    <div class="text-muted small mb-2">Office &bull; MOQ: 5 units</div>
+                    <div class="wc-price mb-2">$74.50 / unit</div>
+                  </div>
+                  <div class="d-flex gap-2 mt-3">
+                    <button class="btn btn-sm flex-grow-1" style="background:#E8752A;color:#fff;border-radius:8px;font-size:.78rem;" onclick="window.location.href='404.html'">Add to Cart</button>
+                    <button class="btn btn-sm btn-light text-danger" onclick="window.location.href='404.html'"><i class="fas fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-3"><i class="fas fa-building text-primary me-2"></i>Preferred Verified Suppliers</h6>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="supplier-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <div class="fw-bold">TechNova Global Ltd.</div>
+                    <span class="badge bg-success-subtle text-success small"><i class="fas fa-check-circle"></i> Verified Manufacturer</span>
+                  </div>
+                  <span class="text-warning small"><i class="fas fa-star"></i> 4.9</span>
+                </div>
+                <div class="text-muted small mb-3">Chicago, IL &bull; Electronics &amp; Telecommunications</div>
+                <button class="btn btn-sm btn-outline-dark w-100" onclick="switchPanel('panel-rfq')"><i class="fas fa-file-contract me-1"></i> Request Quote</button>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="supplier-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <div class="fw-bold">Mediterranean Agro Co.</div>
+                    <span class="badge bg-success-subtle text-success small"><i class="fas fa-check-circle"></i> Verified Supplier</span>
+                  </div>
+                  <span class="text-warning small"><i class="fas fa-star"></i> 4.8</span>
+                </div>
+                <div class="text-muted small mb-3">Athens, Greece &bull; Food &amp; Organic Agriculture</div>
+                <button class="btn btn-sm btn-outline-dark w-100" onclick="switchPanel('panel-rfq')"><i class="fas fa-file-contract me-1"></i> Request Quote</button>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="supplier-card">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <div class="fw-bold">Luxe Beauty Group</div>
+                    <span class="badge bg-success-subtle text-success small"><i class="fas fa-check-circle"></i> Verified Supplier</span>
+                  </div>
+                  <span class="text-warning small"><i class="fas fa-star"></i> 4.7</span>
+                </div>
+                <div class="text-muted small mb-3">Paris, France &bull; Cosmetics &amp; Skincare</div>
+                <button class="btn btn-sm btn-outline-dark w-100" onclick="switchPanel('panel-rfq')"><i class="fas fa-file-contract me-1"></i> Request Quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 6: SETTINGS -->
+        <div class="dashboard-panel" id="panel-settings">
+          <div class="mb-4">
+            <h5 class="fw-bold mb-1">Corporate Account &amp; Billing Settings</h5>
+            <span class="text-muted small">Manage buyer profile, corporate addresses, credit terms and notifications</span>
+          </div>
+
+          <div class="settings-section">
+            <h6><i class="fas fa-user me-2" style="color:#E8752A"></i>Buyer Profile</h6>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label small fw-semibold">Full Name</label><input type="text" class="form-control form-control-sm" id="input-customer-name" value="Alexander Wright" oninput="this.value=this.value.replace(/[^a-zA-Z\s'-]/g,'')"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Work Email</label><input type="email" class="form-control form-control-sm" id="input-customer-email" value="alex.wright@meridian.com"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Company Name</label><input type="text" class="form-control form-control-sm" id="input-customer-company" value="Meridian Procurement Corp"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Phone Number</label><input type="tel" class="form-control form-control-sm" id="input-customer-phone" value="+1 (555) 382-9900" oninput="this.value=this.value.replace(/[a-zA-Z]/g,'')"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Tax ID / VAT Registration</label><input type="text" class="form-control form-control-sm" value="US-9948210-TX"></div>
+            </div>
+            <button class="btn btn-sm mt-3" style="background:#E8752A;color:#fff;border-radius:8px;" onclick="window.location.href='404.html'">Save Profile</button>
+          </div>
+
+          <div class="settings-section">
+            <h6><i class="fas fa-map-marker-alt me-2" style="color:#E8752A"></i>Default Corporate Delivery Address</h6>
+            <div class="row g-3">
+              <div class="col-12"><input type="text" class="form-control form-control-sm" placeholder="Street Address" value="330 West Madison Street, Suite 2100"></div>
+              <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="City" value="Chicago"></div>
+              <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="State" value="Illinois"></div>
+              <div class="col-md-4"><input type="text" class="form-control form-control-sm" placeholder="ZIP" value="60606"></div>
+            </div>
+            <button class="btn btn-sm mt-3" style="background:#E8752A;color:#fff;border-radius:8px;" onclick="window.location.href='404.html'">Update Address</button>
+          </div>>
+          </div>
+
+          <div class="settings-section mb-0">
+            <h6><i class="fas fa-credit-card me-2" style="color:#E8752A"></i>Corporate Payment Terms</h6>
+            <div class="p-3 bg-light border rounded-3 mb-3 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold small text-dark"><i class="fas fa-university text-primary me-2"></i>Net-30 Corporate Line of Credit</div>
+                <div class="text-muted small">Approved Limit: <strong>$50,000.00</strong> &bull; Available Credit: <strong>$11,580.00</strong></div>
+              </div>
+              <span class="badge bg-success">Active &amp; Verified</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    var panelTitles = {
+      'panel-home':     'Customer Procurement Portal',
+      'panel-orders':   'My Purchase Orders',
+      'panel-track':    'Live Shipment Tracking',
+      'panel-rfq':      'RFQ & Volume Quotes',
+      'panel-wishlist': 'Saved Wishlist & Suppliers',
+      'panel-settings': 'Account & Billing Settings'
+    };
+
+    function switchPanel(panelId) {
+      document.querySelectorAll('.sidebar-link').forEach(function(l){ l.classList.remove('active'); });
+      document.querySelectorAll('.dashboard-panel').forEach(function(p){ p.classList.remove('panel-active'); p.style.display='none'; });
+      var panel = document.getElementById(panelId);
+      if (panel) { panel.style.display='block'; void panel.offsetWidth; panel.classList.add('panel-active'); }
+      var link = document.querySelector('[data-panel="' + panelId + '"]');
+      if (link) link.classList.add('active');
+      var titleEl = document.getElementById('panel-title');
+      if (titleEl) titleEl.textContent = panelTitles[panelId] || 'Customer Portal';
+      if (typeof closeDashboardSidebar === 'function') closeDashboardSidebar();
+    }
+
+    function selectTrackOrder(card, orderId, prodName, qty, status, route) {
+      document.querySelectorAll('.track-order-card').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      var titleEl = document.getElementById('track-title');
+      var subEl = document.getElementById('track-sub');
+      var badgeEl = document.getElementById('track-status-badge');
+      if (titleEl) titleEl.textContent = 'Tracking #' + orderId;
+      if (subEl) subEl.textContent = prodName + ' • ' + qty + ' • Route: ' + route;
+      if (badgeEl) badgeEl.textContent = status;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      checkProtectedDashboard('CUSTOMER');
+      var user = authState.currentUser;
+      if (user) {
+        if (document.getElementById('customer-display-name')) {
+          document.getElementById('customer-display-name').textContent = user.name;
+        }
+        if (document.getElementById('customer-display-email')) {
+          document.getElementById('customer-display-email').textContent = user.email || 'user@domain.com';
+        }
+        if (document.getElementById('customer-avatar-letter')) {
+          document.getElementById('customer-avatar-letter').textContent = user.name.charAt(0).toUpperCase();
+        }
+        if (document.getElementById('input-customer-name')) {
+          document.getElementById('input-customer-name').value = user.name;
+        }
+        if (document.getElementById('input-customer-email')) {
+          document.getElementById('input-customer-email').value = user.email;
+        }
+        if (document.getElementById('input-customer-company')) {
+          document.getElementById('input-customer-company').value = user.company || '';
+        }
+      }
+      document.querySelectorAll('.sidebar-link[data-panel]').forEach(function(link) {
+        link.addEventListener('click', function(e) { e.preventDefault(); switchPanel(this.dataset.panel); });
+      });
+    });
+  </script>
+</body>
+</html>
